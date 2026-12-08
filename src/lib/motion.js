@@ -39,12 +39,21 @@ export function scrollToTarget(target) {
   if (lenis) {
     lenis.scrollTo(target, { offset: 0, duration: 1.4 });
   } else {
-    const el = typeof target === "string" ? document.querySelector(target) : null;
+    const el =
+      typeof target === "string" ? document.querySelector(target) : null;
     if (el) el.scrollIntoView({ behavior: "smooth" });
     else window.scrollTo({ top: 0, behavior: "smooth" });
   }
 }
 
 export const getLenis = () => lenis;
+
+/** Jump to the very top instantly (browser, smooth scroll and ScrollTrigger's scroll memory). */
+export function resetScrollToTop() {
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  ScrollTrigger.clearScrollMemory("manual");
+  lenis?.scrollTo(0, { immediate: true, force: true });
+  window.scrollTo(0, 0);
+}
 
 export { gsap, ScrollTrigger, useGSAP };

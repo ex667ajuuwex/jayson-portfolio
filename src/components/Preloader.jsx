@@ -1,5 +1,11 @@
 import { useRef } from "react";
-import { gsap, useGSAP, getLenis, prefersReducedMotion } from "../lib/motion";
+import {
+  gsap,
+  useGSAP,
+  getLenis,
+  prefersReducedMotion,
+  resetScrollToTop,
+} from "../lib/motion";
 import { heroChips, profile } from "../data/resume";
 
 export default function Preloader({ onDone }) {
@@ -12,12 +18,17 @@ export default function Preloader({ onDone }) {
       const lenis = getLenis();
       lenis?.stop();
       const finish = () => {
+        resetScrollToTop();
         lenis?.start();
         onDone();
       };
 
       if (prefersReducedMotion()) {
-        gsap.to(root.current, { autoAlpha: 0, duration: 0.3, onComplete: finish });
+        gsap.to(root.current, {
+          autoAlpha: 0,
+          duration: 0.3,
+          onComplete: finish,
+        });
         return;
       }
 
@@ -31,8 +42,16 @@ export default function Preloader({ onDone }) {
         gsap
           .timeline()
           .set([".pl-meta", ".pl-center", ".pl-glow"], { autoAlpha: 0 })
-          .to(".pl-top", { yPercent: -100, duration: 0.7, ease: "expo.inOut" }, 0)
-          .to(".pl-bottom", { yPercent: 100, duration: 0.7, ease: "expo.inOut" }, 0)
+          .to(
+            ".pl-top",
+            { yPercent: -100, duration: 0.7, ease: "expo.inOut" },
+            0,
+          )
+          .to(
+            ".pl-bottom",
+            { yPercent: 100, duration: 0.7, ease: "expo.inOut" },
+            0,
+          )
           .call(finish, null, 0.25)
           .set(root.current, { display: "none" });
         return;
@@ -52,10 +71,13 @@ export default function Preloader({ onDone }) {
             duration: RUN,
             ease: "power2.inOut",
             onUpdate: () => {
-              if (num.current) num.current.textContent = String(Math.round(counter.v)).padStart(3, "0");
+              if (num.current)
+                num.current.textContent = String(
+                  Math.round(counter.v),
+                ).padStart(3, "0");
             },
           },
-          0
+          0,
         )
         .to(".pl-bar", { scaleX: 1, duration: RUN, ease: "power2.inOut" }, 0);
 
@@ -69,19 +91,40 @@ export default function Preloader({ onDone }) {
             word.current.classList.toggle("text-accent", !last);
           },
           null,
-          0.08 + i * ((RUN - 0.15) / words.length)
+          0.08 + i * ((RUN - 0.15) / words.length),
         );
       });
 
-      tl.fromTo(word.current, { scale: 0.92 }, { scale: 1, duration: 0.4, ease: "back.out(3)" }, RUN - 0.05)
-        .to(".pl-glow", { scale: 1.5, autoAlpha: 0.9, duration: 0.4, ease: "power2.out" }, RUN - 0.1)
-        .to([".pl-meta", ".pl-center"], { autoAlpha: 0, y: -16, duration: 0.3, ease: "power2.in" }, RUN + 0.2)
-        .to(".pl-top", { yPercent: -100, duration: 0.85, ease: "expo.inOut" }, RUN + 0.3)
-        .to(".pl-bottom", { yPercent: 100, duration: 0.85, ease: "expo.inOut" }, RUN + 0.3)
+      tl.fromTo(
+        word.current,
+        { scale: 0.92 },
+        { scale: 1, duration: 0.4, ease: "back.out(3)" },
+        RUN - 0.05,
+      )
+        .to(
+          ".pl-glow",
+          { scale: 1.5, autoAlpha: 0.9, duration: 0.4, ease: "power2.out" },
+          RUN - 0.1,
+        )
+        .to(
+          [".pl-meta", ".pl-center"],
+          { autoAlpha: 0, y: -16, duration: 0.3, ease: "power2.in" },
+          RUN + 0.2,
+        )
+        .to(
+          ".pl-top",
+          { yPercent: -100, duration: 0.85, ease: "expo.inOut" },
+          RUN + 0.3,
+        )
+        .to(
+          ".pl-bottom",
+          { yPercent: 100, duration: 0.85, ease: "expo.inOut" },
+          RUN + 0.3,
+        )
         .call(finish, null, RUN + 0.5)
         .set(root.current, { display: "none" });
     },
-    { scope: root }
+    { scope: root },
   );
 
   return (
@@ -108,8 +151,13 @@ export default function Preloader({ onDone }) {
 
         <div className="pl-meta">
           <div className="mb-3 flex items-end justify-between">
-            <span className="font-mono text-[11px] tracking-[0.2em] text-paper/50 uppercase">Compiling skills</span>
-            <span ref={num} className="font-display text-5xl font-bold tabular-nums sm:text-7xl">
+            <span className="font-mono text-[11px] tracking-[0.2em] text-paper/50 uppercase">
+              Compiling skills
+            </span>
+            <span
+              ref={num}
+              className="font-display text-5xl font-bold tabular-nums sm:text-7xl"
+            >
               000
             </span>
           </div>

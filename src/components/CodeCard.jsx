@@ -3,7 +3,8 @@ import { gsap, useGSAP, prefersReducedMotion } from "../lib/motion";
 import { codeCard } from "../data/resume";
 
 // Tiny syntax highlighter for the JS object
-const RX = /("(?:[^"\\]|\\.)*")|(\b(?:const|export|default)\b)|(\b[A-Za-z_]+\b)(?=\s*:)|([{}[\](),;:=.→])|(\s+)|([^\s"{}[\](),;:=.]+)/g;
+const RX =
+  /("(?:[^"\\]|\\.)*")|(\b(?:const|export|default)\b)|(\b[A-Za-z_]+\b)(?=\s*:)|([{}[\](),;:=.→])|(\s+)|([^\s"{}[\](),;:=.]+)/g;
 const COLORS = {
   str: "text-[#b45309] dark:text-accent-3",
   kw: "text-accent italic",
@@ -18,7 +19,17 @@ function tokenize(code) {
   let m;
   RX.lastIndex = 0;
   while ((m = RX.exec(code))) {
-    const type = m[1] ? "str" : m[2] ? "kw" : m[3] ? "key" : m[4] ? "punc" : m[5] ? "ws" : "id";
+    const type = m[1]
+      ? "str"
+      : m[2]
+        ? "kw"
+        : m[3]
+          ? "key"
+          : m[4]
+            ? "punc"
+            : m[5]
+              ? "ws"
+              : "id";
     out.push({ text: m[0], type });
   }
   return out;
@@ -26,6 +37,10 @@ function tokenize(code) {
 
 export default function CodeCard() {
   const root = useRef(null);
+  const caret = useRef(null);
+  const statusDot = useRef(null);
+  const statusText = useRef(null);
+  const statusPos = useRef(null);
 
   // split into lines of tokens
   const lines = useMemo(() => {
@@ -40,27 +55,127 @@ export default function CodeCard() {
     return ls;
   }, []);
 
-  // Typing plays ONCE when the card scrolls into view (instead of being re-driven on
-  // every scroll frame). Each frame only reveals the few new characters.
   useGSAP(
     () => {
-      if (prefersReducedMotion()) return;
-      const chars = root.current.querySelectorAll(".cc");
-      gsap.set(chars, { opacity: 0 });
+      const el = root.current;
+      const chars = [...el.querySelectorAll(".cc")];
+      const lineEls = [...el.querySelectorAll(".cl")];
+
+      // which line / column each character sits on (for the active line + "Ln, Col" readout)
+      const lineOf = [];
+      const colOf = [];
+      lineEls.forEach((ln, li) => {
+        ln.querySelectorAll(".cc").forEach((_, ci) => {
+          lineOf.push(li);
+          colOf.push(ci + 1);
+        });
+      });
+
       let shown = 0;
+      let activeLine = -1;
+
+      // put the caret right after the last visible character
+      const placeCaret = () => {
+        const c = caret.current;
+        if (!c || !chars.length) return;
+        const ref = chars[Math.max(shown - 1, 0)];
+        const left =
+          shown === 0 ? ref.offsetLeft : ref.offsetLeft + ref.offsetWidth;
+        c.style.transform = `translate(${left}px, ${ref.offsetTop}px)`;
+        c.style.height = `${ref.offsetHeight}px`;
+      };
+
+      const setActive = (li) => {
+        if (li === activeLine) return;
+        lineEls[activeLine]?.classList.remove("is-active");
+        lineEls[li]?.classList.add("is-active");
+        activeLine = li;
+      };
+
+      const setStatus = (state) => {
+        const done = state === "done";
+        statusDot.current.className = `h-2 w-2 rounded-full transition-colors duration-500 ${
+          done
+            ? "bg-[#28c840] shadow-[0_0_10px_#28c840]"
+            : state === "typing"
+              ? "bg-accent-2 animate-pulse"
+              : "bg-ink/25 dark:bg-paper/25"
+        }`;
+        statusText.current.textContent = done
+          ? "Compiled successfully"
+          : state === "typing"
+            ? "Typing…"
+            : "Ready";
+      };
+
+      const finish = () => {
+        lineEls[activeLine]?.classList.remove("is-active");
+        el.classList.add("cc-done");
+        caret.current?.classList.add("animate-blink");
+        setStatus("done");
+        statusPos.current.textContent = `${lineEls.length} lines · 0 errors`;
+        gsap.fromTo(
+          statusText.current,
+          { y: 8, autoAlpha: 0 },
+          { y: 0, autoAlpha: 1, duration: 0.5, ease: "power3.out" },
+        );
+        // quick glow pulse when the "build" finishes
+        gsap.fromTo(
+          el,
+          {
+            boxShadow:
+              "0 0 0 1px rgba(40,200,64,0.55), 0 40px 120px -40px rgba(255,90,31,0.35)",
+          },
+          {
+            boxShadow:
+              "0 0 0 1px rgba(40,200,64,0), 0 40px 120px -40px rgba(255,90,31,0.35)",
+            duration: 1.4,
+            ease: "power2.out",
+            clearProps: "boxShadow",
+          },
+        );
+      };
+
+      // keep the caret in the right spot when fonts load or the card resizes
+      document.fonts?.ready.then(placeCaret);
+      const ro = new ResizeObserver(placeCaret);
+      ro.observe(el);
+
+      if (prefersReducedMotion()) {
+        shown = chars.length;
+        placeCaret();
+        finish();
+        return () => ro.disconnect();
+      }
+
+      gsap.set(chars, { opacity: 0 });
+      setStatus("ready");
+      placeCaret();
+
+      // Typing plays ONCE when the card scrolls into view. Each frame only reveals the few new characters.
       const typed = { n: 0 };
       gsap.to(typed, {
         n: chars.length,
         duration: 2.6,
         ease: "none",
-        scrollTrigger: { trigger: root.current, start: "top 70%" },
+        scrollTrigger: { trigger: el, start: "top 70%" },
+        onStart: () => {
+          setStatus("typing");
+          caret.current?.classList.remove("animate-blink"); // solid while typing
+        },
         onUpdate: () => {
           const target = Math.floor(typed.n);
+          if (target <= shown) return;
           for (let i = shown; i < target; i++) chars[i].style.opacity = "1";
-          shown = Math.max(shown, target);
+          shown = target;
+          setActive(lineOf[shown - 1]);
+          statusPos.current.textContent = `Ln ${lineOf[shown - 1] + 1}, Col ${colOf[shown - 1] + 1}`;
+          placeCaret();
         },
+        onComplete: finish,
       });
-      gsap.from(root.current, {
+
+      gsap.from(el, {
         rotateX: 18,
         rotateY: -12,
         y: 60,
@@ -69,10 +184,12 @@ export default function CodeCard() {
         ease: "power4.out",
         transformPerspective: 1200,
         clearProps: "transform",
-        scrollTrigger: { trigger: root.current, start: "top 85%" },
+        scrollTrigger: { trigger: el, start: "top 85%" },
       });
+
+      return () => ro.disconnect();
     },
-    { scope: root }
+    { scope: root },
   );
 
   return (
@@ -87,29 +204,53 @@ export default function CodeCard() {
         <span className="ml-4 rounded-md bg-ink/5 px-3 py-1 font-mono text-xs text-ink/60 dark:bg-paper/5 dark:text-paper/60">
           {codeCard.filename}
         </span>
-        <span className="ml-auto font-mono text-[10px] tracking-widest text-ink/40 uppercase dark:text-paper/35">JS</span>
+        <span className="ml-auto font-mono text-[10px] tracking-widest text-ink/40 uppercase dark:text-paper/35">
+          JS
+        </span>
       </div>
+
       <pre className="overflow-x-auto p-5 font-mono text-[12.5px] leading-[1.9] sm:p-7 sm:text-sm">
-        <code>
+        <code className="relative block">
           {lines.map((line, li) => (
-            <div key={li} className="flex">
-              <span className="mr-6 w-5 shrink-0 text-right text-ink/25 select-none dark:text-paper/20">{li + 1}</span>
+            <div key={li} className="cl -mx-5 flex px-5 sm:-mx-7 sm:px-7">
+              <span className="cl-num mr-6 w-5 shrink-0 text-right text-ink/25 select-none dark:text-paper/20">
+                {li + 1}
+              </span>
               <span className="whitespace-pre">
                 {line.map((tok, ti) =>
                   [...tok.text].map((c, ci) => (
-                    <span key={`${ti}-${ci}`} className={`cc ${COLORS[tok.type]}`}>
+                    <span
+                      key={`${ti}-${ci}`}
+                      className={`cc ${COLORS[tok.type]}`}
+                    >
                       {c}
                     </span>
-                  ))
-                )}
-                {li === lines.length - 1 && (
-                  <span className="ml-0.5 inline-block h-[1.1em] w-[0.55em] translate-y-[0.2em] animate-blink bg-accent" />
+                  )),
                 )}
               </span>
             </div>
           ))}
+          {/* caret that follows the typing */}
+          <span
+            ref={caret}
+            aria-hidden="true"
+            className="pointer-events-none absolute top-0 left-0 w-[0.55em] animate-blink bg-accent will-change-transform"
+          />
         </code>
       </pre>
+
+      {/* editor-style status bar */}
+      <div className="flex items-center gap-2.5 border-t border-ink/10 px-5 py-3 font-mono text-[11px] text-ink/50 dark:border-paper/10 dark:text-paper/45">
+        <span
+          ref={statusDot}
+          className="h-2 w-2 rounded-full bg-ink/25 dark:bg-paper/25"
+        />
+        <span ref={statusText}>Ready</span>
+        <span ref={statusPos} className="ml-auto tabular-nums">
+          Ln 1, Col 1
+        </span>
+        <span className="hidden sm:inline">· UTF-8 · JavaScript</span>
+      </div>
     </div>
   );
 }
