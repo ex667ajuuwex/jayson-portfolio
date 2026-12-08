@@ -1,0 +1,148 @@
+@import "tailwindcss";
+
+/* Dark mode = "dark" class on <html> (on by default) */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-sans: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  /* Brand colors - change these to re-theme the whole site */
+  --color-accent: #ff5a1f;
+  --color-accent-2: #ffb347;
+  --color-accent-3: #ffd166;
+  --color-ink: #070605;
+  --color-ink-2: #0f0d0b;
+  --color-ink-3: #1a1714;
+  --color-paper: #f4f0e8;
+  --color-paper-2: #ebe5da;
+
+  --animate-beam: beam 6s linear infinite;
+  --animate-shine: shine 4s linear infinite;
+  --animate-blink: blink 1s steps(1) infinite;
+}
+
+@property --beam-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes beam {
+  to { --beam-angle: 360deg; }
+}
+@keyframes shine {
+  from { background-position: 0% 50%; }
+  to { background-position: 200% 50%; }
+}
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+/* ---------- Base ---------- */
+html {
+  @apply bg-paper text-ink dark:bg-ink dark:text-paper;
+  transition: background-color 0.5s ease, color 0.5s ease;
+}
+html.lenis,
+html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+body {
+  @apply font-sans antialiased;
+  overflow-x: hidden;
+}
+::selection { @apply bg-accent text-ink; }
+
+@media (pointer: fine) {
+  html.has-cursor,
+  html.has-cursor * { cursor: none !important; }
+}
+
+/* ---------- Helpers ---------- */
+.char, .word { display: inline-block; }
+
+.text-outline {
+  -webkit-text-stroke: 1px currentColor;
+  color: transparent;
+}
+
+/* animated gradient text */
+.text-gradient {
+  background: linear-gradient(90deg, var(--color-accent), var(--color-accent-2), var(--color-accent-3), var(--color-accent-2), var(--color-accent));
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: var(--animate-shine);
+}
+html:not(.dark) .text-gradient {
+  background-image: linear-gradient(90deg, #ff5a1f, #d9480f, #f08c00, #d9480f, #ff5a1f);
+}
+
+/* rotating border "beam" around a card */
+.beam {
+  position: relative;
+  isolation: isolate;
+}
+.beam::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: conic-gradient(from var(--beam-angle), transparent 0deg, transparent 260deg, var(--color-accent) 320deg, var(--color-accent-3) 345deg, transparent 360deg);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: var(--animate-beam);
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  z-index: 1;
+  pointer-events: none;
+}
+.beam:hover::before,
+.beam.beam-on::before { opacity: 1; }
+
+.bg-grid {
+  background-image:
+    linear-gradient(to right, rgb(127 127 127 / 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(127 127 127 / 0.07) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse at center, black 20%, transparent 70%);
+}
+
+.perspective { perspective: 1000px; }
+.preserve-3d { transform-style: preserve-3d; }
+
+.anim-paused,
+.anim-paused::before { animation-play-state: paused !important; }
+
+/* ---------- Compositor-only loops ----------
+   Pure CSS transform animations run on the GPU compositor thread, so they stay
+   smooth even when JavaScript is busy (and they're paused while off-screen). */
+@keyframes spin-cw { to { transform: rotate(360deg); } }
+@keyframes spin-ccw { to { transform: rotate(-360deg); } }
+@keyframes bob {
+  0%, 100% { transform: translateY(-5px); }
+  50% { transform: translateY(5px); }
+}
+@keyframes slide-left {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.loop-spin-60 { animation: spin-cw 60s linear infinite; }
+.loop-spin-90 { animation: spin-ccw 90s linear infinite; }
+.loop-spin-30 { animation: spin-cw 30s linear infinite; }
+.loop-spin-14 { animation: spin-cw 14s linear infinite; }
+.loop-bob { animation: bob 3s ease-in-out infinite; }
+.loop-band { animation: slide-left 28s linear infinite; }
+.loop-band:hover { animation-play-state: paused; }
+
+@media (prefers-reduced-motion: reduce) {
+  .text-gradient, .beam::before,
+  .loop-spin-60, .loop-spin-90, .loop-spin-30, .loop-spin-14, .loop-bob, .loop-band { animation: none; }
+}
