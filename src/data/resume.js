@@ -26,9 +26,25 @@ export const profile = {
 };
 
 // The hero line cycles (with a scramble effect) through these
-export const heroRoles = ["Software Engineer", "Web Developer", "Frontend Developer", "WordPress Developer", "Figma-to-Code Specialist"];
+export const heroRoles = [
+  "Software Engineer",
+  "Web Developer",
+  "Frontend Developer",
+  "WordPress Developer",
+  "Figma-to-Code Specialist",
+];
 
-export const heroChips = ["HTML5", "CSS3", "JavaScript", "React.js", "Vue.js", "PHP", "WordPress", "Webflow", "Figma"];
+export const heroChips = [
+  "HTML5",
+  "CSS3",
+  "JavaScript",
+  "React.js",
+  "Vue.js",
+  "PHP",
+  "WordPress",
+  "Webflow",
+  "Figma",
+];
 
 // Big scroll-reveal statement in the About section
 export const aboutStatement =
@@ -82,23 +98,88 @@ export const techStrip = [
 
 // Words that orbit in the 3D skill sphere
 export const sphereSkills = [
-  "HTML5", "CSS3", "JavaScript", "React.js", "Vue.js", "PHP", "WordPress", "Avada",
-  "Webflow", "Figma", "Responsive", "Hestia CP", "Deployment", "Debugging", "UI Build",
-  "Figma → Code", "AI-assisted", "Teamwork", "Communication", "Fast learner",
-  "Time management", "English", "Filipino", "Client care",
+  "HTML5",
+  "CSS3",
+  "JavaScript",
+  "React.js",
+  "Vue.js",
+  "PHP",
+  "WordPress",
+  "Avada",
+  "Webflow",
+  "Figma",
+  "Responsive",
+  "Hestia CP",
+  "Deployment",
+  "Debugging",
+  "UI Build",
+  "Figma → Code",
+  "AI-assisted",
+  "Teamwork",
+  "Communication",
+  "Fast learner",
+  "Time management",
+  "English",
+  "Filipino",
+  "Client care",
 ];
 
 // Pinned "skill showcase" - one slide per core skill
 export const showcase = [
-  { name: "HTML5", icon: "html", color: "#ff7a3d", text: "Semantic, accessible markup, the clean foundation every page is built on." },
-  { name: "CSS3", icon: "css", color: "#ffa94d", text: "Responsive layouts, animation and pixel-accurate styling on every screen size." },
-  { name: "JavaScript", icon: "js", color: "#ffd166", text: "Interactivity, logic and dynamic behaviour that makes a site feel alive." },
-  { name: "React.js", icon: "react", color: "#ff7a3d", text: "Component-based interfaces and web apps that stay fast as they grow." },
-  { name: "Vue.js", icon: "vue", color: "#ffa94d", text: "Reactive, approachable frontends built with clean, readable components." },
-  { name: "PHP", icon: "php", color: "#ffd166", text: "Server-side logic and the engine behind WordPress themes and features." },
-  { name: "WordPress", icon: "wordpress", color: "#ff7a3d", text: "Custom builds and theme customization (including Avada) that clients can update." },
-  { name: "Webflow", icon: "webflow", color: "#ffa94d", text: "Visually polished, CMS-driven sites marketing teams can edit themselves." },
-  { name: "Figma", icon: "figma", color: "#ffd166", text: "Reading designs precisely and turning every frame into working code." },
+  {
+    name: "HTML5",
+    icon: "html",
+    color: "#ff7a3d",
+    text: "Semantic, accessible markup, the clean foundation every page is built on.",
+  },
+  {
+    name: "CSS3",
+    icon: "css",
+    color: "#ffa94d",
+    text: "Responsive layouts, animation and pixel-accurate styling on every screen size.",
+  },
+  {
+    name: "JavaScript",
+    icon: "js",
+    color: "#ffd166",
+    text: "Interactivity, logic and dynamic behaviour that makes a site feel alive.",
+  },
+  {
+    name: "React.js",
+    icon: "react",
+    color: "#ff7a3d",
+    text: "Component-based interfaces and web apps that stay fast as they grow.",
+  },
+  {
+    name: "Vue.js",
+    icon: "vue",
+    color: "#ffa94d",
+    text: "Reactive, approachable frontends built with clean, readable components.",
+  },
+  {
+    name: "PHP",
+    icon: "php",
+    color: "#ffd166",
+    text: "Server-side logic and the engine behind WordPress themes and features.",
+  },
+  {
+    name: "WordPress",
+    icon: "wordpress",
+    color: "#ff7a3d",
+    text: "Custom builds and theme customization (including Avada) that clients can update.",
+  },
+  {
+    name: "Webflow",
+    icon: "webflow",
+    color: "#ffa94d",
+    text: "Visually polished, CMS-driven sites marketing teams can edit themselves.",
+  },
+  {
+    name: "Figma",
+    icon: "figma",
+    color: "#ffd166",
+    text: "Reading designs precisely and turning every frame into working code.",
+  },
 ];
 
 // Expertise grid
@@ -108,8 +189,12 @@ export const expertise = [
     icon: "code",
     text: "Responsive, interactive interfaces built with modern HTML, CSS and JavaScript frameworks.",
     chips: [
-      { name: "HTML5", icon: "html" }, { name: "CSS3", icon: "css" }, { name: "JavaScript", icon: "js" },
-      { name: "React.js", icon: "react" }, { name: "Vue.js", icon: "vue" }, { name: "Responsive design", icon: "responsive" },
+      { name: "HTML5", icon: "html" },
+      { name: "CSS3", icon: "css" },
+      { name: "JavaScript", icon: "js" },
+      { name: "React.js", icon: "react" },
+      { name: "Vue.js", icon: "vue" },
+      { name: "Responsive design", icon: "responsive" },
     ],
   },
   {
@@ -117,7 +202,9 @@ export const expertise = [
     icon: "database",
     text: "Server-side PHP and content platforms that are easy for clients to manage.",
     chips: [
-      { name: "PHP", icon: "php" }, { name: "WordPress", icon: "wordpress" }, { name: "Avada theme", icon: "layers" },
+      { name: "PHP", icon: "php" },
+      { name: "WordPress", icon: "wordpress" },
+      { name: "Avada theme", icon: "layers" },
       { name: "Webflow", icon: "webflow" },
     ],
   },
@@ -126,7 +213,9 @@ export const expertise = [
     icon: "pen",
     text: "Turning Figma designs into pixel-accurate, responsive pages that match the design.",
     chips: [
-      { name: "Figma", icon: "figma" }, { name: "Figma-to-code", icon: "pen" }, { name: "Pixel-accurate UI", icon: "grid" },
+      { name: "Figma", icon: "figma" },
+      { name: "Figma-to-code", icon: "pen" },
+      { name: "Pixel-accurate UI", icon: "grid" },
     ],
   },
   {
@@ -134,7 +223,9 @@ export const expertise = [
     icon: "server",
     text: "Getting sites live and keeping them healthy with deployment, server panels and debugging.",
     chips: [
-      { name: "Hestia CP", icon: "server" }, { name: "Deployment", icon: "rocket" }, { name: "Troubleshooting", icon: "wrench" },
+      { name: "Hestia CP", icon: "server" },
+      { name: "Deployment", icon: "rocket" },
+      { name: "Troubleshooting", icon: "wrench" },
     ],
   },
   {
@@ -142,7 +233,8 @@ export const expertise = [
     icon: "workflow",
     text: "Modern, accountable workflows that keep teams and clients in the loop.",
     chips: [
-      { name: "AI-assisted development", icon: "ai" }, { name: "Daily progress reporting", icon: "report" },
+      { name: "AI-assisted development", icon: "ai" },
+      { name: "Daily progress reporting", icon: "report" },
       { name: "Client coordination", icon: "users" },
     ],
   },
@@ -151,8 +243,11 @@ export const expertise = [
     icon: "heart",
     text: "The people side of the job, built through years of customer-facing work.",
     chips: [
-      { name: "Client communication", icon: "chat" }, { name: "Customer service", icon: "heart" },
-      { name: "Teamwork", icon: "users" }, { name: "Time management", icon: "clock" }, { name: "Fast learner", icon: "zap" },
+      { name: "Client communication", icon: "chat" },
+      { name: "Customer service", icon: "heart" },
+      { name: "Teamwork", icon: "users" },
+      { name: "Time management", icon: "clock" },
+      { name: "Fast learner", icon: "zap" },
       { name: "English · Filipino", icon: "globe" },
     ],
   },
@@ -160,26 +255,78 @@ export const expertise = [
 
 // Hover-reveal services list
 export const services = [
-  { title: "Figma to Code", text: "Pixel-accurate, responsive pages built straight from your designs.", tags: ["Figma", "HTML/CSS", "JavaScript"] },
-  { title: "WordPress Sites", text: "Custom builds and theme customization your team can update.", tags: ["WordPress", "Avada", "PHP"] },
-  { title: "React & Vue Apps", text: "Interactive frontends and components built to scale.", tags: ["React.js", "Vue.js"] },
-  { title: "Webflow Builds", text: "Polished, CMS-driven sites with no developer needed to edit.", tags: ["Webflow", "CMS"] },
-  { title: "Launch & Support", text: "Deployment, hosting setup and fast troubleshooting.", tags: ["Hestia CP", "Deployment", "Debugging"] },
+  {
+    title: "Figma to Code",
+    text: "Pixel-accurate, responsive pages built straight from your designs.",
+    tags: ["Figma", "HTML/CSS", "JavaScript"],
+  },
+  {
+    title: "WordPress Sites",
+    text: "Custom builds and theme customization your team can update.",
+    tags: ["WordPress", "Avada", "PHP"],
+  },
+  {
+    title: "React & Vue Apps",
+    text: "Interactive frontends and components built to scale.",
+    tags: ["React.js", "Vue.js"],
+  },
+  {
+    title: "Webflow Builds",
+    text: "Polished, CMS-driven sites with no developer needed to edit.",
+    tags: ["Webflow", "CMS"],
+  },
+  {
+    title: "Launch & Support",
+    text: "Deployment, hosting setup and fast troubleshooting.",
+    tags: ["Hestia CP", "Deployment", "Debugging"],
+  },
 ];
 
 export const process = [
-  { step: "01", title: "Understand", text: "Learn what you need, who it's for, and what “done” looks like." },
-  { step: "02", title: "Design to code", text: "Figma frames become clean, responsive pages, matched pixel for pixel." },
-  { step: "03", title: "Build & test", text: "Features come together and get tested across devices and browsers." },
-  { step: "04", title: "Launch", text: "Deployment and server setup, then a careful check after go-live." },
-  { step: "05", title: "Support", text: "Fixes and updates, with daily progress reports so you're never guessing." },
+  {
+    step: "01",
+    title: "Understand",
+    text: "Learn what you need, who it's for, and what “done” looks like.",
+  },
+  {
+    step: "02",
+    title: "Design to code",
+    text: "Figma frames become clean, responsive pages, matched pixel for pixel.",
+  },
+  {
+    step: "03",
+    title: "Build & test",
+    text: "Features come together and get tested across devices and browsers.",
+  },
+  {
+    step: "04",
+    title: "Launch",
+    text: "Deployment and server setup, then a careful check after go-live.",
+  },
+  {
+    step: "05",
+    title: "Support",
+    text: "Fixes and updates, with daily progress reports so you're never guessing.",
+  },
 ];
 
 export const whyMe = [
-  { title: "Design-accurate", text: "Your Figma, built exactly on every screen size." },
-  { title: "Production-ready", text: "I write code meant to stay online, not just demo well." },
-  { title: "Clear communicator", text: "Daily reports and straight answers, every time." },
-  { title: "Fast learner", text: "New stack? I pick it up quickly, AI tools included." },
+  {
+    title: "Design-accurate",
+    text: "Your Figma, built exactly on every screen size.",
+  },
+  {
+    title: "Production-ready",
+    text: "I write code meant to stay online, not just demo well.",
+  },
+  {
+    title: "Clear communicator",
+    text: "Daily reports and straight answers, every time.",
+  },
+  {
+    title: "Fast learner",
+    text: "New stack? I pick it up quickly, AI tools included.",
+  },
 ];
 
 // FAQ - edit the answers so they match how you want to work
