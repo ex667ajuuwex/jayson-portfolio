@@ -92,7 +92,10 @@ export default function CodeCard() {
         activeLine = li;
       };
 
+      let lastState = "";
       const setStatus = (state) => {
+        if (state === lastState) return;
+        lastState = state;
         const done = state === "done";
         statusDot.current.className = `h-2 w-2 rounded-full transition-colors duration-500 ${
           done
@@ -108,10 +111,13 @@ export default function CodeCard() {
             : "Ready";
       };
 
+      let done = false;
       const finish = () => {
+        if (done) return;
+        done = true;
         lineEls[activeLine]?.classList.remove("is-active");
+        activeLine = -1;
         el.classList.add("cc-done");
-        caret.current?.classList.add("animate-blink");
         setStatus("done");
         statusPos.current.textContent = `${lineEls.length} lines · 0 errors`;
         gsap.fromTo(
@@ -135,6 +141,11 @@ export default function CodeCard() {
           },
         );
       };
+      const unfinish = () => {
+        if (!done) return;
+        done = false;
+        el.classList.remove("cc-done");
+      };
 
       // keep the caret in the right spot when fonts load or the card resizes
       document.fonts?.ready.then(placeCaret);
@@ -152,27 +163,53 @@ export default function CodeCard() {
       setStatus("ready");
       placeCaret();
 
-      // Typing plays ONCE when the card scrolls into view. Each frame only reveals the few new characters.
+      // caret stays solid while you scroll, starts blinking again once you stop
+      let idle;
+      const caretBusy = () => {
+        caret.current?.classList.remove("animate-blink");
+        clearTimeout(idle);
+        idle = setTimeout(
+          () => caret.current?.classList.add("animate-blink"),
+          450,
+        );
+      };
+
+      // Typing is tied to the scroll: scroll down = type, scroll up = erase.
+      // Each update only touches the characters that changed.
       const typed = { n: 0 };
       gsap.to(typed, {
         n: chars.length,
-        duration: 2.6,
         ease: "none",
-        scrollTrigger: { trigger: el, start: "top 70%" },
-        onStart: () => {
-          setStatus("typing");
-          caret.current?.classList.remove("animate-blink"); // solid while typing
+        scrollTrigger: {
+          trigger: el,
+          start: "top 80%", // starts typing when the card's top is 80% down the screen
+          end: "bottom 45%", // fully typed when its bottom reaches 45% of the screen
+          scrub: 0.4,
         },
         onUpdate: () => {
-          const target = Math.floor(typed.n);
-          if (target <= shown) return;
-          for (let i = shown; i < target; i++) chars[i].style.opacity = "1";
+          const target = Math.round(typed.n);
+          if (target === shown) return;
+          if (target > shown) {
+            for (let i = shown; i < target; i++) chars[i].style.opacity = "1";
+          } else {
+            for (let i = target; i < shown; i++) chars[i].style.opacity = "0";
+          }
           shown = target;
-          setActive(lineOf[shown - 1]);
-          statusPos.current.textContent = `Ln ${lineOf[shown - 1] + 1}, Col ${colOf[shown - 1] + 1}`;
+          caretBusy();
           placeCaret();
+
+          if (shown >= chars.length) return finish();
+          unfinish();
+          if (shown === 0) {
+            setActive(-1);
+            setStatus("ready");
+            statusPos.current.textContent = "Ln 1, Col 1";
+            return;
+          }
+          setActive(lineOf[shown - 1]);
+          setStatus("typing");
+          statusPos.current.textContent = `Ln ${lineOf[shown - 1] + 1}, Col ${colOf[shown - 1] + 1}`;
         },
-        onComplete: finish,
       });
 
       gsap.from(el, {
@@ -187,7 +224,10 @@ export default function CodeCard() {
         scrollTrigger: { trigger: el, start: "top 85%" },
       });
 
-      return () => ro.disconnect();
+      return () => {
+        ro.disconnect();
+        clearTimeout(idle);
+      };
     },
     { scope: root },
   );
