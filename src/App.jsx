@@ -1,5 +1,11 @@
 import { useState } from "react";
-import { gsap, useGSAP, ScrollTrigger, prefersReducedMotion } from "./lib/motion";
+import {
+  gsap,
+  useGSAP,
+  ScrollTrigger,
+  prefersReducedMotion,
+  restoreSavedScroll,
+} from "./lib/motion";
 import { pauseCssAnimationsOffscreen } from "./lib/perf";
 import Preloader from "./components/Preloader";
 import Cursor from "./components/Cursor";
@@ -55,8 +61,13 @@ export default function App() {
           {
             yPercent: -40,
             ease: "none",
-            scrollTrigger: { trigger: n.parentElement, start: "top bottom", end: "bottom top", scrub: true },
-          }
+            scrollTrigger: {
+              trigger: n.parentElement,
+              start: "top bottom",
+              end: "bottom top",
+              scrub: true,
+            },
+          },
         );
       });
     }
@@ -74,6 +85,7 @@ export default function App() {
         onDone={() => {
           setReady(true);
           ScrollTrigger.refresh();
+          restoreSavedScroll();
         }}
       />
       <Cursor />

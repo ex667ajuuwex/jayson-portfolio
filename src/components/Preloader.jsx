@@ -1,11 +1,5 @@
 import { useRef } from "react";
-import {
-  gsap,
-  useGSAP,
-  getLenis,
-  prefersReducedMotion,
-  resetScrollToTop,
-} from "../lib/motion";
+import { gsap, useGSAP, getLenis, prefersReducedMotion } from "../lib/motion";
 import { heroChips, profile } from "../data/resume";
 
 export default function Preloader({ onDone }) {
@@ -18,7 +12,6 @@ export default function Preloader({ onDone }) {
       const lenis = getLenis();
       lenis?.stop();
       const finish = () => {
-        resetScrollToTop();
         lenis?.start();
         onDone();
       };
