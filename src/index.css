@@ -1,4 +1,6 @@
 @import "tailwindcss";
+/* the demo projects have their own CSS; keep Tailwind from scanning them */
+@source not "../projects";
 
 /* Dark mode = "dark" class on <html> (on by default) */
 @custom-variant dark (&:where(.dark, .dark *));
@@ -9,19 +11,34 @@
   --font-serif: "Instrument Serif", Georgia, serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
 
-  /* Brand colors - change these to re-theme the whole site */
-  --color-accent: #ff5a1f;
-  --color-accent-2: #ffb347;
-  --color-accent-3: #ffd166;
-  --color-ink: #070605;
-  --color-ink-2: #0f0d0b;
-  --color-ink-3: #1a1714;
-  --color-paper: #f4f0e8;
-  --color-paper-2: #ebe5da;
+  /* Brand colors - change these to re-theme the whole site.
+     Light-mode values live here; dark-mode overrides are in the .dark block below.
+     Keep the *-rgb helpers (used for soft glows) in sync with the hex values. */
+  --color-accent: #3b5bdb;
+  --color-accent-2: #5c7cfa;
+  --color-accent-3: #91a7ff;
+  --color-on-accent: #ffffff; /* text placed on top of the accent colour */
+  --color-ink: #0a0d14;
+  --color-ink-2: #111621;
+  --color-ink-3: #1a2130;
+  --color-paper: #e8ebf2;
+  --color-paper-2: #dce1eb;
 
   --animate-beam: beam 6s linear infinite;
   --animate-shine: shine 4s linear infinite;
   --animate-blink: blink 1s steps(1) infinite;
+}
+
+:root {
+  --accent-rgb: 59, 91, 219;
+  --accent-2-rgb: 92, 124, 250;
+}
+.dark {
+  --color-accent: #4c6ef5;
+  --color-accent-2: #748ffc;
+  --color-accent-3: #a5b6fc;
+  --accent-rgb: 76, 110, 245;
+  --accent-2-rgb: 116, 143, 252;
 }
 
 @property --beam-angle {
@@ -72,7 +89,7 @@ body {
   overflow-x: hidden;
 }
 ::selection {
-  @apply bg-accent text-ink;
+  @apply bg-accent text-on-accent;
 }
 
 @media (pointer: fine) {
@@ -93,31 +110,9 @@ body {
   color: transparent;
 }
 
-/* animated gradient text */
+/* highlighted words: one solid accent colour (no rainbow shimmer) */
 .text-gradient {
-  background: linear-gradient(
-    90deg,
-    var(--color-accent),
-    var(--color-accent-2),
-    var(--color-accent-3),
-    var(--color-accent-2),
-    var(--color-accent)
-  );
-  background-size: 200% auto;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: var(--animate-shine);
-}
-html:not(.dark) .text-gradient {
-  background-image: linear-gradient(
-    90deg,
-    #ff5a1f,
-    #d9480f,
-    #f08c00,
-    #d9480f,
-    #ff5a1f
-  );
+  color: var(--color-accent);
 }
 
 /* rotating border "beam" around a card */
@@ -247,14 +242,14 @@ html:not(.dark) .text-gradient {
     box-shadow 0.15s ease;
 }
 .cl.is-active {
-  background-color: rgb(255 90 31 / 0.08);
+  background-color: rgba(var(--accent-rgb), 0.1);
   box-shadow: inset 2px 0 0 var(--color-accent);
 }
 .cl.is-active .cl-num {
   color: var(--color-accent);
 }
 .cc-done .cl:hover {
-  background-color: rgb(255 90 31 / 0.06);
+  background-color: rgba(var(--accent-rgb), 0.07);
 }
 .cc-done .cl:hover .cl-num {
   color: var(--color-accent);

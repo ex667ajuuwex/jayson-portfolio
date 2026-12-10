@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Driftwood Coffee | Café landing page (HTML, CSS, JS)</title>
+    <meta name="description" content="A responsive landing page for a seaside café. Built with plain HTML, CSS and JavaScript by Jayson Rusia." />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%233b2416'/><text x='50%' y='58%' dominant-baseline='middle' text-anchor='middle' font-family='Georgia' font-size='34' font-weight='700' fill='%23f2e6d4'>D</text></svg>" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header class="nav" id="top">
+      <div class="wrap nav-inner">
+        <a href="#top" class="logo">Driftwood<span>Coffee</span></a>
+        <button class="menu-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
+          <span></span><span></span>
+        </button>
+        <nav id="nav-links" class="nav-links">
+          <a href="#menu">Menu</a>
+          <a href="#story">Our story</a>
+          <a href="#visit">Visit</a>
+          <a href="#reserve" class="btn btn-small">Reserve a table</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="wrap hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow"><span class="status" id="open-status">Checking hours...</span></p>
+            <h1>Slow coffee, <em>salty air</em>, good company.</h1>
+            <p class="lead">
+              A small café a few steps from the beach. Small-batch roasted beans, fresh pastries every morning and the
+              best sunset seats in town.
+            </p>
+            <div class="hero-actions">
+              <a href="#menu" class="btn">See the menu</a>
+              <a href="#reserve" class="btn btn-ghost">Reserve a table</a>
+            </div>
+            <ul class="hero-stats">
+              <li><strong>15+</strong><span>Drinks on the menu</span></li>
+              <li><strong>7am</strong><span>Opens daily</span></li>
+              <li><strong>100%</strong><span>Fair-trade beans</span></li>
+            </ul>
+          </div>
+
+          <div class="hero-art" aria-hidden="true">
+            <svg viewBox="0 0 400 400" class="cup">
+              <defs><clipPath id="disc"><circle cx="200" cy="200" r="190" /></clipPath></defs>
+              <g clip-path="url(#disc)">
+                <circle cx="200" cy="200" r="190" class="sun" />
+                <path d="M10 270 Q 100 240 200 270 T 390 270 V 400 H 10 Z" class="sea" />
+                <path d="M10 300 Q 100 275 200 300 T 390 300" class="wave" />
+              </g>
+              <g class="steam">
+                <path d="M170 120 q -15 -20 0 -40 t 0 -40" />
+                <path d="M200 115 q -15 -20 0 -40 t 0 -40" />
+                <path d="M230 120 q -15 -20 0 -40 t 0 -40" />
+              </g>
+              <path d="M115 150 h170 l-18 135 a30 30 0 0 1 -30 26 h-74 a30 30 0 0 1 -30 -26 z" class="mug" />
+              <path d="M283 180 h22 a32 32 0 0 1 0 64 h-30" class="handle" />
+              <ellipse cx="200" cy="152" rx="85" ry="14" class="coffee" />
+              <ellipse cx="200" cy="320" rx="120" ry="12" class="shadow" />
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <section class="features wrap">
+        <article class="feature reveal">
+          <span class="feature-icon">☕</span>
+          <h3>Roasted in house</h3>
+          <p>Single-origin beans from small farms, roasted in small batches every week.</p>
+        </article>
+        <article class="feature reveal">
+          <span class="feature-icon">🥐</span>
+          <h3>Baked at dawn</h3>
+          <p>Croissants, cinnamon rolls and sourdough come out of the oven before we open.</p>
+        </article>
+        <article class="feature reveal">
+          <span class="feature-icon">🌅</span>
+          <h3>Sunset seats</h3>
+          <p>Our deck faces west. Come at 5:30 PM and thank us later.</p>
+        </article>
+      </section>
+
+      <section class="menu" id="menu">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <p class="eyebrow">The menu</p>
+            <h2>Made to order, priced fairly</h2>
+          </div>
+          <div class="tabs reveal" role="tablist" aria-label="Menu categories"></div>
+          <div class="menu-grid" id="menu-grid" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section class="story wrap" id="story">
+        <div class="story-card reveal">
+          <p class="eyebrow">Our story</p>
+          <h2>It started with one kettle and a folding table.</h2>
+          <p>
+            Driftwood began as a weekend coffee stand for surfers and fishermen. Ten years later we have a real roof, a
+            bigger kettle and the same regulars, who still walk in and order "the usual."
+          </p>
+          <p>We hire locally, buy locally and close early on holidays so the whole team can celebrate.</p>
+        </div>
+        <blockquote class="quote reveal">
+          <p>"Every cup should taste like a slow morning by the sea."</p>
+          <cite>The owners (fictional café, demo project)</cite>
+        </blockquote>
+      </section>
+
+      <section class="visit" id="visit">
+        <div class="wrap visit-grid">
+          <div class="reveal">
+            <p class="eyebrow">Visit us</p>
+            <h2>Find the yellow door by the beach</h2>
+            <p class="lead">42 Ocean Drive, Seaside (demo address)</p>
+            <table class="hours">
+              <caption class="sr-only">Opening hours</caption>
+              <tbody id="hours-body"></tbody>
+            </table>
+          </div>
+
+          <form class="reserve reveal" id="reserve" novalidate>
+            <h3>Reserve a table</h3>
+            <p class="muted">We'll hold your table for 15 minutes.</p>
+            <div class="field">
+              <label for="r-name">Name</label>
+              <input id="r-name" name="name" autocomplete="name" required />
+              <small class="error"></small>
+            </div>
+            <div class="row">
+              <div class="field">
+                <label for="r-date">Date</label>
+                <input id="r-date" name="date" type="date" required />
+                <small class="error"></small>
+              </div>
+              <div class="field">
+                <label for="r-time">Time</label>
+                <select id="r-time" name="time" required></select>
+                <small class="error"></small>
+              </div>
+            </div>
+            <div class="row">
+              <div class="field">
+                <label for="r-guests">Guests</label>
+                <select id="r-guests" name="guests">
+                  <option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="r-phone">Phone number</label>
+                <input id="r-phone" name="phone" type="tel" placeholder="(555) 123-4567" required />
+                <small class="error"></small>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-block">Request reservation</button>
+            <p class="form-success" role="status" hidden></p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap footer-inner">
+        <p class="logo">Driftwood<span>Coffee</span></p>
+        <p>Demo project by Jayson Rusia · HTML, CSS, vanilla JavaScript · <a href="/">Back to portfolio</a></p>
+      </div>
+    </footer>
+
+    <script type="module" src="./script.js"></script>
+  </body>
+</html>

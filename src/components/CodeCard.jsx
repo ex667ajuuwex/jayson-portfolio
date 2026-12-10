@@ -5,12 +5,12 @@ import { codeCard } from "../data/resume";
 // Tiny syntax highlighter for the JS object
 const RX = /("(?:[^"\\]|\\.)*")|(\b(?:const|export|default)\b)|(\b[A-Za-z_]+\b)(?=\s*:)|([{}[\](),;:=.→])|(\s+)|([^\s"{}[\](),;:=.]+)/g;
 const COLORS = {
-  str: "text-[#b45309] dark:text-accent-3",
+  str: "text-[#a3541b] dark:text-accent-3",
   kw: "text-accent italic",
   key: "text-ink/85 dark:text-paper/85",
   punc: "text-ink/35 dark:text-paper/35",
   ws: "",
-  id: "text-[#c2410c] dark:text-accent-2",
+  id: "text-[#2f44a8] dark:text-accent-2",
 };
 
 function tokenize(code) {
@@ -82,7 +82,7 @@ export default function CodeCard() {
   return (
     <div
       ref={root}
-      className="cc-done beam beam-on overflow-hidden rounded-3xl border border-ink/10 bg-paper-2/95 shadow-[0_40px_120px_-40px_rgba(255,90,31,0.35)] dark:border-paper/10 dark:bg-ink-2/95"
+      className="cc-done beam beam-on overflow-hidden rounded-3xl border border-ink/10 bg-paper-2/95 shadow-[0_40px_120px_-40px_rgba(var(--accent-rgb),0.35)] dark:border-paper/10 dark:bg-ink-2/95"
     >
       <div className="flex items-center gap-2 border-b border-ink/10 px-5 py-4 dark:border-paper/10">
         <span className="h-3 w-3 rounded-full bg-[#ff5f57]" />

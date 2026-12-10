@@ -72,7 +72,7 @@ export default function Preloader({ onDone }) {
       <div className="pl-top absolute inset-x-0 top-0 h-1/2 bg-ink" />
       <div className="pl-bottom absolute inset-x-0 bottom-0 h-1/2 border-t border-paper/5 bg-ink" />
 
-      <div className="pl-glow pointer-events-none absolute top-1/2 left-1/2 h-[50vmax] w-[50vmax] -translate-x-1/2 -translate-y-1/2 scale-50 rounded-full bg-[radial-gradient(circle,rgba(255,90,31,0.25),transparent_60%)] opacity-50" />
+      <div className="pl-glow pointer-events-none absolute top-1/2 left-1/2 h-[50vmax] w-[50vmax] -translate-x-1/2 -translate-y-1/2 scale-50 rounded-full bg-[radial-gradient(circle,rgba(var(--accent-rgb),0.25),transparent_60%)] opacity-50" />
 
       <div className="relative flex h-full flex-col justify-between p-6 sm:p-10">
         <div className="flex justify-between font-mono text-[11px] tracking-[0.2em] text-paper/50 uppercase">

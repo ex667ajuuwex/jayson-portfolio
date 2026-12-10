@@ -117,7 +117,7 @@ export default function Hero({ ready }) {
   return (
     <section id="top" ref={root} className="relative flex min-h-[100svh] flex-col overflow-hidden">
       <div className="bg-grid pointer-events-none absolute inset-0" />
-      <div className="pointer-events-none absolute -top-[30%] left-1/2 h-[70vmax] w-[70vmax] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(255,90,31,0.13),transparent_60%)]" />
+      <div className="pointer-events-none absolute -top-[30%] left-1/2 h-[70vmax] w-[70vmax] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(var(--accent-rgb),0.13),transparent_60%)]" />
 
       <div className="hero-ribbon pointer-events-none absolute inset-x-0 bottom-0 h-[78%]">
         <Ribbon />
@@ -161,8 +161,8 @@ export default function Hero({ ready }) {
         <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
           <div className="hero-cta">
             <Magnetic>
-              <FillButton href="#skills" icon={<ArrowDownRight size={16} />}>
-                Explore my skills
+              <FillButton href="#projects" icon={<ArrowDownRight size={16} />}>
+                See my projects
               </FillButton>
             </Magnetic>
           </div>

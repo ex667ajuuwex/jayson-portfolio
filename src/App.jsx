@@ -15,6 +15,7 @@ import Hero from "./components/Hero";
 import TechMarquee from "./components/TechMarquee";
 import About from "./components/About";
 import Skills from "./components/Skills";
+import Projects from "./components/Projects";
 import Expertise from "./components/Expertise";
 import Services from "./components/Services";
 import Process from "./components/Process";
@@ -96,6 +97,7 @@ export default function App() {
         <TechMarquee />
         <About />
         <Skills />
+        <Projects />
         <Expertise />
         <Services />
         <Process />

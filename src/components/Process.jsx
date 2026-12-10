@@ -8,7 +8,7 @@ const PATH =
 
 /**
  * "How I work"
- * Desktop: the orange panel grows to full screen (transform only), then the section
+ * Desktop: the accent panel grows to full screen (transform only), then the section
  * pins and the steps scroll sideways - ONE ScrollTrigger drives the movement, the
  * path reveal and the progress bar together.
  * Tablet / mobile: a natural vertical list.
@@ -82,10 +82,10 @@ export default function Process() {
 
   return (
     <section id="process" ref={root} className="relative">
-      <div ref={wrap} className="relative overflow-hidden text-ink">
-        {/* orange panel (scaled, never clip-pathed) */}
+      <div ref={wrap} className="relative overflow-hidden text-on-accent">
+        {/* accent panel (scaled, never clip-pathed) */}
         <div className="pr-bg pointer-events-none absolute -inset-[5vw] rounded-[64px] bg-accent will-change-transform">
-          <div className="absolute inset-0 rounded-[64px] bg-[radial-gradient(circle_at_25%_35%,rgba(255,209,102,0.55),transparent_50%)]" />
+          <div className="absolute inset-0 rounded-[64px] bg-[radial-gradient(circle_at_25%_35%,rgba(255,255,255,0.28),transparent_50%)]" />
         </div>
 
         <div className="relative flex min-h-screen flex-col justify-center py-24 lg:h-screen lg:py-0">
@@ -95,11 +95,11 @@ export default function Process() {
           >
             {/* intro */}
             <div className="flex flex-col justify-center pb-6 lg:w-[40vw] lg:pr-16 lg:pb-0">
-              <p className="font-mono text-[11px] tracking-[0.22em] uppercase">● 05 / How I work</p>
-              <h2 className="split-heading perspective mt-6 font-display text-[clamp(2.8rem,6.6vw,7rem)] leading-[0.92] font-extrabold tracking-[-0.05em] [&_.text-accent]:text-paper [&_.text-accent]:[text-shadow:none]">
+              <p className="font-mono text-[11px] tracking-[0.22em] uppercase">● 06 / How I work</p>
+              <h2 className="split-heading perspective mt-6 font-display text-[clamp(2.8rem,6.6vw,7rem)] leading-[0.92] font-extrabold tracking-[-0.05em] [&_.text-accent]:text-ink [&_.text-accent]:[text-shadow:none]">
                 <SplitText text="From brief to *live* site" />
               </h2>
-              <p className="mt-6 max-w-md text-lg text-ink/75">
+              <p className="mt-6 max-w-md text-lg text-on-accent/80">
                 A simple, transparent process, so you always know what's happening and what comes next.
               </p>
               <p className="mt-10 hidden font-mono text-xs tracking-[0.2em] uppercase lg:block">Scroll →</p>
@@ -109,12 +109,12 @@ export default function Process() {
             <div className="pr-row relative grid gap-5 sm:grid-cols-2 lg:flex lg:items-center lg:gap-10 lg:pr-[10vw]">
               {/* faint full path + dark path revealed with a transform (no per-frame SVG repaint) */}
               <svg className="pointer-events-none absolute inset-0 hidden h-full w-full lg:block" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true">
-                <path d={PATH} fill="none" stroke="rgba(7,6,5,0.18)" strokeWidth="2" vectorEffect="non-scaling-stroke" />
+                <path d={PATH} fill="none" stroke="rgba(255,255,255,0.3)" strokeWidth="2" vectorEffect="non-scaling-stroke" />
               </svg>
               <div className="pr-reveal pointer-events-none absolute inset-0 hidden origin-left overflow-hidden lg:block" aria-hidden="true">
                 <div className="pr-reveal-inner h-full w-full origin-left">
                   <svg className="h-full w-full" viewBox="0 0 1000 100" preserveAspectRatio="none">
-                    <path d={PATH} fill="none" stroke="#070605" strokeWidth="3" vectorEffect="non-scaling-stroke" />
+                    <path d={PATH} fill="none" stroke="#0a0d14" strokeWidth="3" vectorEffect="non-scaling-stroke" />
                   </svg>
                 </div>
               </div>
@@ -128,7 +128,7 @@ export default function Process() {
                     {/* oversized outlined number - fully inside the card */}
                     <span
                       aria-hidden="true"
-                      className="pointer-events-none absolute top-4 right-5 font-display text-[clamp(5.5rem,8vw,9.5rem)] leading-[0.85] font-extrabold tracking-[-0.06em] text-transparent [-webkit-text-stroke:1.5px_rgba(244,240,232,0.22)] select-none"
+                      className="pointer-events-none absolute top-4 right-5 font-display text-[clamp(5.5rem,8vw,9.5rem)] leading-[0.85] font-extrabold tracking-[-0.06em] text-transparent [-webkit-text-stroke:1.5px_rgba(232,235,242,0.22)] select-none"
                     >
                       {p.step}
                     </span>
@@ -144,7 +144,7 @@ export default function Process() {
           </div>
         </div>
 
-        <div className="absolute inset-x-10 bottom-10 hidden h-[2px] bg-ink/15 lg:block">
+        <div className="absolute inset-x-10 bottom-10 hidden h-[2px] bg-white/25 lg:block">
           <div className="pr-progress h-full origin-left scale-x-0 bg-ink" />
         </div>
       </div>

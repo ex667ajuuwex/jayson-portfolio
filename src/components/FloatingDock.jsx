@@ -46,7 +46,7 @@ export default function FloatingDock() {
         <span className="grid grid-cols-[0fr] transition-all duration-500 group-hover:grid-cols-[1fr]">
           <span className="overflow-hidden whitespace-nowrap text-accent">, let's talk</span>
         </span>
-        <span className="flex h-8 w-8 items-center justify-center rounded-full bg-accent text-ink transition-transform duration-500 group-hover:rotate-45">
+        <span className="flex h-8 w-8 items-center justify-center rounded-full bg-accent text-on-accent transition-transform duration-500 group-hover:rotate-45">
           <ArrowUpRight size={15} />
         </span>
       </a>

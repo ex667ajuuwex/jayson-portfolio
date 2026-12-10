@@ -71,7 +71,7 @@ export default function Skills() {
           .to(descs[i], { y: 0, autoAlpha: 1, duration: 0.6 }, `${at}+=0.4`)
           .to(icons[i - 1], { scale: 1.8, rotate: 90, autoAlpha: 0 }, at)
           .to(icons[i], { scale: 1, rotate: 0, autoAlpha: 1 }, at)
-          .to(dots[i], { scaleX: 1, backgroundColor: "#ff5a1f" }, at)
+          .to(dots[i], { scaleX: 1 }, at)
           .addLabel(`s${i}`);
       }
       // idle spin on the active icon backdrop
@@ -95,7 +95,7 @@ export default function Skills() {
             </p>
             <div data-reveal className="mt-10 flex flex-wrap gap-6 font-mono text-xs tracking-wider text-ink/55 uppercase dark:text-paper/45">
               <span className="flex items-center gap-2">
-                <span className="h-2 w-2 rounded-full bg-accent shadow-[0_0_10px_2px_rgba(255,90,31,0.7)]" /> Front-facing = in focus
+                <span className="h-2 w-2 rounded-full bg-accent shadow-[0_0_10px_2px_rgba(var(--accent-rgb),0.7)]" /> Front-facing = in focus
               </span>
               <span className="flex items-center gap-2">
                 <span className="h-2 w-2 rounded-full border border-current" /> Drag to rotate
@@ -113,12 +113,12 @@ export default function Skills() {
         <div className="bg-grid pointer-events-none absolute inset-0" />
 
         {/* giant icon backdrop */}
-        <div className="pointer-events-none absolute top-[14%] right-[-14vw] h-[48vmin] w-[48vmin] opacity-40 sm:top-1/2 sm:right-[2vw] sm:h-[70vmin] sm:w-[70vmin] sm:-translate-y-1/2 sm:opacity-100">
+        <div className="pointer-events-none absolute top-[12%] right-[-14vw] h-[48vmin] w-[48vmin] opacity-30 sm:right-[-6vw] sm:h-[42vmin] sm:w-[42vmin] lg:top-1/2 lg:right-[2vw] lg:h-[70vmin] lg:w-[70vmin] lg:-translate-y-1/2 lg:opacity-100">
           <div className="sc-orbit loop-spin-30 absolute inset-[-12%] rounded-full border border-dashed border-accent/25" />
-          <div className="absolute inset-0 rounded-full bg-[radial-gradient(circle,rgba(255,90,31,0.18),transparent_65%)]" />
+          <div className="absolute inset-0 rounded-full bg-[radial-gradient(circle,rgba(var(--accent-rgb),0.18),transparent_65%)]" />
           {showcase.map((s) => (
             <div key={s.name} className="sc-icon absolute inset-0 flex items-center justify-center text-accent/90">
-              <Icon name={s.icon} size={260} className="h-[55%] w-[55%] drop-shadow-[0_0_60px_rgba(255,90,31,0.45)]" />
+              <Icon name={s.icon} size={260} className="h-[55%] w-[55%] drop-shadow-[0_0_60px_rgba(var(--accent-rgb),0.45)]" />
             </div>
           ))}
         </div>

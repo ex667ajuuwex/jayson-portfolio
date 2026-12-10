@@ -102,7 +102,7 @@ export default function About() {
           ))}
         </p>
 
-        <div className="mt-20 grid items-start gap-12 lg:mt-28 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
+        <div className="mt-20 grid grid-cols-1 items-start gap-12 lg:mt-28 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-16">
           <Tilt className="rounded-3xl" max={4}>
             <CodeCard />
           </Tilt>

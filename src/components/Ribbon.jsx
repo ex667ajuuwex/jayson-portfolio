@@ -53,17 +53,20 @@ export default function Ribbon({ className = "" }) {
 
     const buildGradient = () => {
       grad = ctx.createLinearGradient(0, 0, w, 0);
+      const cs = getComputedStyle(document.documentElement);
+      const a = cs.getPropertyValue("--accent-rgb").trim() || "76,110,245";
+      const b = cs.getPropertyValue("--accent-2-rgb").trim() || a;
       if (dark) {
-        grad.addColorStop(0, "rgba(255,90,31,0.15)");
-        grad.addColorStop(0.2, "rgba(255,90,31,1)");
-        grad.addColorStop(0.5, "rgba(255,190,90,1)");
-        grad.addColorStop(0.8, "rgba(255,90,31,1)");
-        grad.addColorStop(1, "rgba(255,90,31,0.15)");
+        grad.addColorStop(0, `rgba(${a},0.12)`);
+        grad.addColorStop(0.25, `rgba(${a},0.9)`);
+        grad.addColorStop(0.5, `rgba(${b},0.9)`);
+        grad.addColorStop(0.75, `rgba(${a},0.9)`);
+        grad.addColorStop(1, `rgba(${a},0.12)`);
       } else {
-        grad.addColorStop(0, "rgba(255,90,31,0.1)");
-        grad.addColorStop(0.3, "rgba(255,90,31,0.9)");
-        grad.addColorStop(0.6, "rgba(230,120,20,0.9)");
-        grad.addColorStop(1, "rgba(255,90,31,0.1)");
+        grad.addColorStop(0, `rgba(${a},0.1)`);
+        grad.addColorStop(0.3, `rgba(${a},0.85)`);
+        grad.addColorStop(0.6, `rgba(${b},0.85)`);
+        grad.addColorStop(1, `rgba(${a},0.1)`);
       }
     };
 

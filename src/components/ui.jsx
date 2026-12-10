@@ -7,7 +7,7 @@ import { scrambleOnHover } from "../lib/scramble";
  * elements than letter-by-letter, same "rising" look).
  * Wrap a word in *stars* to make it the accent: "What I can *do*"
  */
-export function SplitText({ text, accentClass = "font-serif italic font-normal text-accent pr-[0.06em] [text-shadow:0_0_40px_rgba(255,90,31,0.45)]" }) {
+export function SplitText({ text, accentClass = "font-serif italic font-normal text-accent pr-[0.06em] [text-shadow:0_0_40px_rgba(var(--accent-rgb),0.45)]" }) {
   const words = text.split(" ");
   return words.map((w, i) => {
     const m = w.match(/^\*(.+)\*([.,!?;:]*)$/);
@@ -41,7 +41,7 @@ export function SectionLabel({ index, label, className = "" }) {
       data-reveal
       className={`flex items-center gap-3 font-mono text-[11px] tracking-[0.22em] text-ink/60 uppercase dark:text-paper/50 ${className}`}
     >
-      <span className="h-1.5 w-1.5 rounded-full bg-accent shadow-[0_0_12px_2px_rgba(255,90,31,0.7)]" />
+      <span className="h-1.5 w-1.5 rounded-full bg-accent shadow-[0_0_12px_2px_rgba(var(--accent-rgb),0.7)]" />
       <span className="text-accent">{index}</span>
       <span>/</span>
       {label}
@@ -54,7 +54,7 @@ export function BigNumber({ n, className = "" }) {
   return (
     <span
       aria-hidden="true"
-      className={`big-num pointer-events-none absolute font-display text-[clamp(7rem,20vw,20rem)] leading-none font-extrabold tracking-[-0.06em] text-transparent [-webkit-text-stroke:1.5px_rgba(7,6,5,0.13)] select-none dark:[-webkit-text-stroke:1.5px_rgba(244,240,232,0.13)] ${className}`}
+      className={`big-num pointer-events-none absolute font-display text-[clamp(7rem,20vw,20rem)] leading-none font-extrabold tracking-[-0.06em] text-transparent [-webkit-text-stroke:1.5px_rgba(10,13,20,0.13)] select-none dark:[-webkit-text-stroke:1.5px_rgba(232,235,242,0.13)] ${className}`}
     >
       {n}
     </span>
@@ -98,13 +98,13 @@ export function FillButton({ href, children, icon, variant = "solid", className 
     "group relative inline-flex items-center gap-3 overflow-hidden rounded-full py-2 pr-2 pl-6 text-sm font-semibold tracking-tight transition-colors duration-500";
   const styles =
     variant === "solid"
-      ? "bg-accent text-ink shadow-[0_10px_40px_-10px_rgba(255,90,31,0.8)]"
+      ? "bg-accent text-on-accent shadow-[0_10px_40px_-10px_rgba(var(--accent-rgb),0.8)]"
       : "border border-ink/15 bg-paper/75 text-ink dark:border-paper/15 dark:bg-ink-2/75 dark:text-paper";
   const fill = variant === "solid" ? "bg-ink dark:bg-paper" : "bg-accent";
-  const hoverText = variant === "solid" ? "group-hover:text-paper dark:group-hover:text-ink" : "group-hover:text-ink";
+  const hoverText = variant === "solid" ? "group-hover:text-paper dark:group-hover:text-ink" : "group-hover:text-on-accent";
   const iconBg =
     variant === "solid"
-      ? "bg-ink text-accent group-hover:bg-accent group-hover:text-ink dark:bg-ink"
+      ? "bg-ink text-accent group-hover:bg-accent group-hover:text-on-accent dark:bg-ink"
       : "bg-ink text-paper group-hover:bg-ink dark:bg-paper dark:text-ink dark:group-hover:bg-ink dark:group-hover:text-paper";
   return (
     <a href={href} onMouseEnter={scrambleOnHover} className={`${base} ${styles} ${className}`} {...rest}>

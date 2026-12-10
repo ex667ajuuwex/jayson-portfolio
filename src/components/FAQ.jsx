@@ -32,10 +32,10 @@ export default function FAQ() {
 
   return (
     <section id="faq" ref={root} className="relative py-28 sm:py-40">
-      <BigNumber n="07" className="top-6 left-0 sm:left-6" />
+      <BigNumber n="08" className="top-6 left-0 sm:left-6" />
       <div className="relative mx-auto grid max-w-[1400px] gap-14 px-5 sm:px-10 lg:grid-cols-[0.85fr_1.15fr]">
         <div className="lg:sticky lg:top-32 lg:self-start">
-          <SectionLabel index="07" label="FAQ" />
+          <SectionLabel index="08" label="FAQ" />
           <Heading text="Questions, *answered*" className="mt-8" />
           <p data-reveal className="mt-6 max-w-sm text-ink/60 dark:text-paper/55">
             Something else on your mind? Send me a message. I'm happy to chat.
@@ -62,7 +62,7 @@ export default function FAQ() {
                 </span>
                 <span
                   className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full border transition-all duration-500 ${
-                    open === i ? "rotate-[135deg] border-accent bg-accent text-ink" : "border-ink/20 group-hover:border-accent dark:border-paper/20"
+                    open === i ? "rotate-[135deg] border-accent bg-accent text-on-accent" : "border-ink/20 group-hover:border-accent dark:border-paper/20"
                   }`}
                 >
                   <Plus size={18} />

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { Moon, Sun, ArrowUpRight, Download } from "lucide-react";
 import { gsap, useGSAP, ScrollTrigger, getLenis } from "../lib/motion";
 import { scrambleOnHover } from "../lib/scramble";
@@ -9,6 +10,7 @@ import { useResumeDownload } from "../lib/resume";
 const links = [
   { href: "#about", label: "About" },
   { href: "#skills", label: "Skills" },
+  { href: "#projects", label: "Projects" },
   { href: "#expertise", label: "Expertise" },
   { href: "#services", label: "Services" },
   { href: "#faq", label: "FAQ" },
@@ -51,8 +53,8 @@ export default function Navbar({ ready }) {
       menuTl.current = gsap
         .timeline({ paused: true })
         .to(menu.current, { clipPath: "circle(150% at 100% 0%)", duration: 0.9, ease: "power4.inOut" })
-        .from(".m-link", { yPercent: 110, rotate: 4, duration: 0.7, stagger: 0.06, ease: "power4.out" }, "-=0.4")
-        .from(".m-foot", { autoAlpha: 0, y: 10, duration: 0.4 }, "-=0.4");
+        .from(menu.current.querySelectorAll(".m-link"), { yPercent: 110, rotate: 4, duration: 0.7, stagger: 0.06, ease: "power4.out" }, "-=0.4")
+        .from(menu.current.querySelectorAll(".m-foot"), { autoAlpha: 0, y: 10, duration: 0.4 }, "-=0.4");
     },
     { scope: root }
   );
@@ -121,19 +123,14 @@ export default function Navbar({ ready }) {
           }`}
         >
           <a href="#top" className="group flex items-center gap-3 font-display font-bold tracking-tight">
-            <span className="relative flex h-10 w-10 items-center justify-center overflow-hidden rounded-full bg-accent text-sm font-extrabold text-ink">
+            <span className="relative flex h-10 w-10 items-center justify-center overflow-hidden rounded-full bg-accent text-sm font-extrabold text-on-accent">
               <span className="transition-transform duration-500 group-hover:-translate-y-10">{profile.initials}</span>
               <span className="absolute translate-y-10 transition-transform duration-500 group-hover:translate-y-0">↑</span>
             </span>
-            <span className="hidden leading-tight lg:block">
-              <span className="block text-sm">{profile.name}</span>
-              <span className="block font-mono text-[10px] font-normal tracking-wider text-ink/50 uppercase dark:text-paper/50">
-                {profile.role}
-              </span>
-            </span>
+            <span className="hidden text-[15px] leading-tight whitespace-nowrap xl:block">{profile.name}</span>
           </a>
 
-          <div className="relative hidden items-center md:flex">
+          <div className="relative hidden items-center lg:flex">
             <span
               ref={pill}
               className="invisible absolute top-0 left-0 h-full rounded-full bg-ink/[0.06] dark:bg-paper/[0.08]"
@@ -184,7 +181,7 @@ export default function Navbar({ ready }) {
             <a
               href="#contact"
               onMouseEnter={scrambleOnHover}
-              className="hidden items-center gap-2 rounded-full bg-accent py-2 pr-2 pl-4 text-sm font-semibold text-ink sm:flex"
+              className="hidden items-center gap-2 rounded-full bg-accent py-2 pr-2 pl-4 text-sm font-semibold whitespace-nowrap text-on-accent sm:flex"
             >
               <span data-scramble>Let's talk</span>
               <span className="flex h-7 w-7 items-center justify-center rounded-full bg-ink text-accent">
@@ -194,7 +191,7 @@ export default function Navbar({ ready }) {
             <button
               onClick={() => setOpen(!open)}
               aria-label="Menu"
-              className="flex h-10 w-10 flex-col items-center justify-center gap-1.5 rounded-full bg-ink text-paper md:hidden dark:bg-paper dark:text-ink"
+              className="flex h-10 w-10 flex-col items-center justify-center gap-1.5 rounded-full bg-ink text-paper lg:hidden dark:bg-paper dark:text-ink"
             >
               <span className={`h-[1.5px] w-4 bg-current transition-transform duration-300 ${open ? "translate-y-[3.5px] rotate-45" : ""}`} />
               <span className={`h-[1.5px] w-4 bg-current transition-transform duration-300 ${open ? "-translate-y-[3.5px] -rotate-45" : ""}`} />
@@ -203,11 +200,14 @@ export default function Navbar({ ready }) {
         </nav>
       </div>
 
-      {/* Mobile full-screen menu */}
+      {/* Mobile / tablet full-screen menu. Rendered into <body> so the header's
+          transform can't trap it inside the header bar. */}
+      {createPortal(
       <div
         ref={menu}
         style={{ clipPath: "circle(0% at 100% 0%)" }}
-        className="fixed inset-0 z-[60] flex flex-col justify-between bg-accent px-6 pt-28 pb-10 text-ink md:hidden"
+        aria-hidden={!open}
+        className={`fixed inset-0 z-[49] flex flex-col justify-between gap-8 overflow-y-auto bg-accent px-6 pt-28 pb-10 text-on-accent sm:px-10 lg:hidden ${open ? "" : "pointer-events-none"}`}
       >
         <nav className="flex flex-col">
           {[...links, { href: "#contact", label: "Contact" }].map((l) => (
@@ -215,7 +215,7 @@ export default function Navbar({ ready }) {
               <a
                 href={l.href}
                 onClick={() => setOpen(false)}
-                className="m-link block font-display text-6xl leading-[1.05] font-bold tracking-[-0.04em]"
+                className="m-link block font-display text-[clamp(2.3rem,9vw,4.2rem)] leading-[1.08] font-bold tracking-[-0.04em]"
               >
                 {l.label}
               </a>
@@ -230,7 +230,7 @@ export default function Navbar({ ready }) {
                 resume.onClick(e);
                 setOpen(false);
               }}
-              className="inline-flex items-center gap-2 rounded-full bg-ink px-5 py-3 text-sm font-semibold text-accent"
+              className="inline-flex items-center gap-2 rounded-full bg-ink px-5 py-3 text-sm font-semibold text-paper"
             >
               <Download size={15} /> Download Resume
             </a>
@@ -240,7 +240,9 @@ export default function Navbar({ ready }) {
           <p>{profile.location}</p>
           </div>
         </div>
-      </div>
+      </div>,
+      document.body
+      )}
     </header>
   );
 }

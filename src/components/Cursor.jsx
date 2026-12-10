@@ -34,15 +34,19 @@ export default function Cursor() {
       gx(e.clientX); gy(e.clientY);
     };
 
+    const css = () => getComputedStyle(document.documentElement);
+    const accent = () => css().getPropertyValue("--color-accent").trim();
+    const accentRgb = () => css().getPropertyValue("--accent-rgb").trim();
+
     const setState = (t) => {
       const text = t?.dataset?.cursor;
       if (text) {
         label.current.textContent = text;
-        gsap.to(ring.current, { width: 100, height: 100, backgroundColor: "#ff5a1f", borderColor: "#ff5a1f", duration: 0.45, ease: "power3" });
+        gsap.to(ring.current, { width: 100, height: 100, backgroundColor: accent(), borderColor: accent(), duration: 0.45, ease: "power3" });
         gsap.to(label.current, { autoAlpha: 1, scale: 1, duration: 0.3 });
         gsap.to(dot.current, { scale: 0, duration: 0.2 });
       } else if (t) {
-        gsap.to(ring.current, { width: 60, height: 60, backgroundColor: "rgba(255,90,31,0.1)", borderColor: "#ff5a1f", duration: 0.45, ease: "power3" });
+        gsap.to(ring.current, { width: 60, height: 60, backgroundColor: `rgba(${accentRgb()},0.1)`, borderColor: accent(), duration: 0.45, ease: "power3" });
         gsap.to(label.current, { autoAlpha: 0, scale: 0.6, duration: 0.2 });
         gsap.to(dot.current, { scale: 0, duration: 0.2 });
       } else {
@@ -85,7 +89,7 @@ export default function Cursor() {
     <>
       <div
         ref={glow}
-        className="pointer-events-none fixed top-0 left-0 z-[1] hidden h-[420px] w-[420px] rounded-full bg-[radial-gradient(circle,rgba(255,90,31,0.10),transparent_65%)] [@media(pointer:fine)]:block"
+        className="pointer-events-none fixed top-0 left-0 z-[1] hidden h-[420px] w-[420px] rounded-full bg-[radial-gradient(circle,rgba(var(--accent-rgb),0.10),transparent_65%)] [@media(pointer:fine)]:block"
       />
       <div
         ref={ring}
@@ -93,12 +97,12 @@ export default function Cursor() {
       >
         <span
           ref={label}
-          className="invisible scale-50 font-mono text-[11px] font-bold tracking-wider text-ink uppercase opacity-0"
+          className="invisible scale-50 font-mono text-[11px] font-bold tracking-wider text-on-accent uppercase opacity-0"
         />
       </div>
       <div
         ref={dot}
-        className="pointer-events-none fixed top-0 left-0 z-[91] hidden h-1.5 w-1.5 rounded-full bg-accent shadow-[0_0_10px_2px_rgba(255,90,31,0.8)] [@media(pointer:fine)]:block"
+        className="pointer-events-none fixed top-0 left-0 z-[91] hidden h-1.5 w-1.5 rounded-full bg-accent shadow-[0_0_10px_2px_rgba(var(--accent-rgb),0.8)] [@media(pointer:fine)]:block"
       />
     </>
   );

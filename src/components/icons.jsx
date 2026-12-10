@@ -1,6 +1,6 @@
 import { SiHtml5, SiCss, SiJavascript, SiReact, SiVuedotjs, SiPhp, SiWordpress, SiWebflow, SiFigma } from "react-icons/si";
 import {
-  Server, Smartphone, Sparkles, Code2, Database, PenTool, Workflow, Heart, Layers, Grid3x3, Rocket, Wrench,
+  Server, Smartphone, Palette, Code2, Database, PenTool, Workflow, Heart, Layers, Grid3x3, Rocket, Wrench,
   FileText, Users, MessageCircle, Clock, Zap, Globe,
 } from "lucide-react";
 
@@ -16,7 +16,7 @@ const map = {
   figma: SiFigma,
   server: Server,
   responsive: Smartphone,
-  ai: Sparkles,
+  canva: Palette,
   code: Code2,
   database: Database,
   pen: PenTool,

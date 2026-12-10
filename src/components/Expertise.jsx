@@ -43,9 +43,9 @@ export default function Expertise() {
 
   return (
     <section id="expertise" ref={root} className="relative py-28 sm:py-40">
-      <BigNumber n="03" className="top-6 right-0 sm:right-6" />
+      <BigNumber n="04" className="top-6 right-0 sm:right-6" />
       <div className="relative mx-auto max-w-[1400px] px-5 sm:px-10">
-        <SectionLabel index="03" label="Capabilities" />
+        <SectionLabel index="04" label="Capabilities" />
         <div className="mt-8 flex flex-wrap items-end justify-between gap-8">
           <Heading text="Areas of *expertise*" className="max-w-4xl" />
           <p data-reveal className="max-w-sm text-ink/60 dark:text-paper/55">
@@ -68,11 +68,11 @@ export default function Expertise() {
                   <div
                     className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
                     style={{
-                      background: "radial-gradient(380px circle at var(--x,50%) var(--y,50%), rgba(255,90,31,0.14), transparent 60%)",
+                      background: "radial-gradient(380px circle at var(--x,50%) var(--y,50%), rgba(var(--accent-rgb),0.14), transparent 60%)",
                     }}
                   />
                   <div className="relative flex items-start justify-between">
-                    <span className="ex-icon flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-accent to-accent-2 text-ink shadow-[0_10px_40px_-10px_rgba(255,90,31,0.8)] transition-transform duration-500 group-hover:scale-110 group-hover:-rotate-6">
+                    <span className="ex-icon flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-accent to-accent-2 text-on-accent shadow-[0_10px_40px_-10px_rgba(var(--accent-rgb),0.8)] transition-transform duration-500 group-hover:scale-110 group-hover:-rotate-6">
                       <Icon name={ex.icon} size={24} />
                     </span>
                     <span className="font-display text-5xl font-extrabold tracking-[-0.05em] text-ink/[0.07] transition-colors duration-500 group-hover:text-accent/30 dark:text-paper/[0.07]">

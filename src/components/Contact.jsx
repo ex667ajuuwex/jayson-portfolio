@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Check, Copy, ArrowUp } from "lucide-react";
 import { gsap, useGSAP, prefersReducedMotion } from "../lib/motion";
 import { scrambleOnHover } from "../lib/scramble";
@@ -6,6 +6,7 @@ import { profile } from "../data/resume";
 import { Magnetic } from "./ui";
 import LocalTime from "./LocalTime";
 import { ResumeButton } from "./Resume";
+import ContactModal from "./ContactModal";
 
 const LINES = ["Let's build", "something", "great."];
 
@@ -13,6 +14,8 @@ export default function Contact() {
   const root = useRef(null);
   const headRef = useRef(null);
   const [copied, setCopied] = useState(false);
+  const [contactOpen, setContactOpen] = useState(false);
+  const closeContact = useCallback(() => setContactOpen(false), []);
 
   useGSAP(
     () => {
@@ -113,10 +116,10 @@ export default function Contact() {
 
   return (
     <footer id="contact" ref={root} className="relative overflow-hidden bg-ink text-paper">
-      <div className="pointer-events-none absolute -top-40 left-1/2 h-[60vmax] w-[60vmax] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(255,90,31,0.16),transparent_60%)]" />
+      <div className="pointer-events-none absolute -top-40 left-1/2 h-[60vmax] w-[60vmax] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(var(--accent-rgb),0.16),transparent_60%)]" />
 
       {/* moving band */}
-      <div className="relative -rotate-1 overflow-hidden bg-accent py-4 text-ink">
+      <div className="relative -rotate-1 overflow-hidden bg-accent py-4 text-on-accent">
         <div className="ct-band-row loop-band flex w-max">
           {[0, 1].map((k) => (
             <div key={k} className="flex shrink-0 items-center">
@@ -133,8 +136,8 @@ export default function Contact() {
 
       <div className="relative mx-auto max-w-[1400px] px-5 pt-28 sm:px-10 sm:pt-36">
         <div className="flex items-center gap-3 font-mono text-[11px] tracking-[0.22em] text-paper/50 uppercase">
-          <span className="h-1.5 w-1.5 rounded-full bg-accent shadow-[0_0_12px_2px_rgba(255,90,31,0.7)]" />
-          <span className="text-accent">09</span> / Contact
+          <span className="h-1.5 w-1.5 rounded-full bg-accent shadow-[0_0_12px_2px_rgba(var(--accent-rgb),0.7)]" />
+          <span className="text-accent">10</span> / Contact
         </div>
 
         <div className="mt-10 grid items-center gap-12 lg:grid-cols-[1fr_auto]">
@@ -163,10 +166,13 @@ export default function Contact() {
           </h2>
 
           <Magnetic strength={0.45} className="justify-self-start lg:justify-self-end">
-            <a
-              href={`mailto:${profile.email}`}
-              className="ct-ball group relative flex h-48 w-48 items-center justify-center rounded-full bg-gradient-to-br from-accent to-accent-2 text-ink shadow-[0_0_80px_-10px_rgba(255,90,31,0.8)] sm:h-60 sm:w-60"
-              aria-label="Send me an email"
+            <button
+              type="button"
+              onClick={() => setContactOpen(true)}
+              data-cursor="Say hi"
+              className="ct-ball group relative flex h-48 w-48 items-center justify-center rounded-full bg-gradient-to-br from-accent to-accent-2 text-on-accent shadow-[0_0_80px_-10px_rgba(var(--accent-rgb),0.8)] sm:h-60 sm:w-60"
+              aria-label="Get in touch"
+              aria-haspopup="dialog"
             >
               <svg viewBox="0 0 200 200" className="ct-ball-text loop-spin-14 absolute inset-0 h-full w-full p-3">
                 <defs>
@@ -178,7 +184,7 @@ export default function Contact() {
               </svg>
               <span className="absolute inset-[28%] rounded-full bg-ink transition-transform duration-500 group-hover:scale-110" />
               <ArrowUpRight size={40} className="relative text-accent transition-transform duration-500 group-hover:rotate-45" />
-            </a>
+            </button>
           </Magnetic>
         </div>
 
@@ -186,9 +192,13 @@ export default function Contact() {
           <div className="ct-info bg-ink p-7">
             <p className="font-mono text-[10px] tracking-[0.2em] text-paper/40 uppercase">Email</p>
             <div className="mt-3 flex items-center gap-3">
-              <a href={`mailto:${profile.email}`} className="break-all text-lg font-medium transition-colors hover:text-accent">
+              <button
+                type="button"
+                onClick={() => setContactOpen(true)}
+                className="text-left text-lg font-medium break-all transition-colors hover:text-accent"
+              >
                 {profile.email}
-              </a>
+              </button>
               <button
                 onClick={copy}
                 aria-label="Copy email"
@@ -236,7 +246,7 @@ export default function Contact() {
 
       {/* giant name */}
       <div className="ft-name relative mt-24 overflow-hidden px-3 select-none" aria-hidden="true">
-        <p className="text-center font-display text-[16.5vw] leading-[0.8] font-extrabold tracking-[-0.065em] whitespace-nowrap uppercase">
+        <p className="text-center font-display text-[15vw] leading-[0.8] font-extrabold tracking-[-0.065em] whitespace-nowrap uppercase">
           {[...profile.name].map((c, i) => (
             <span key={i} className={`ft-char inline-block ${i > profile.firstName.length ? "text-gradient" : ""}`}>
               {c === " " ? " " : c}
@@ -252,6 +262,7 @@ export default function Contact() {
           Back to top <ArrowUp size={13} />
         </a>
       </div>
+      <ContactModal open={contactOpen} onClose={closeContact} />
     </footer>
   );
 }

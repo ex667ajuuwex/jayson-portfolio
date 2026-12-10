@@ -147,14 +147,14 @@ export default function SkillSphere() {
       className="relative aspect-square w-full touch-none select-none"
     >
       {/* glow core + rings */}
-      <div className="pointer-events-none absolute inset-[22%] rounded-full bg-[radial-gradient(circle,rgba(255,90,31,0.35),rgba(255,90,31,0.05)_55%,transparent_70%)] blur-xl" />
+      <div className="pointer-events-none absolute inset-[22%] rounded-full bg-[radial-gradient(circle,rgba(var(--accent-rgb),0.35),rgba(var(--accent-rgb),0.05)_55%,transparent_70%)] blur-xl" />
       <div className="sp-ring loop-spin-60 pointer-events-none absolute inset-[9%] rounded-full border border-dashed border-ink/15 dark:border-paper/10" />
       <div className="sp-ring2 loop-spin-90 pointer-events-none absolute inset-[2%] rounded-full border border-ink/10 dark:border-paper/[0.06]" />
       <div className="absolute top-1/2 left-1/2">
         {sphereSkills.map((s) => (
           <span
             key={s}
-            className="sp-tag absolute top-0 left-0 rounded-full border border-ink/10 bg-paper/95 px-3.5 py-1.5 font-mono text-[13px] whitespace-nowrap text-ink/80 transition-[color,border-color,box-shadow] duration-300 will-change-transform dark:border-paper/10 dark:bg-ink-2/95 dark:text-paper/80 [&.sp-back]:blur-[1.5px] [&.sp-front]:border-accent/60 [&.sp-front]:text-accent [&.sp-front]:shadow-[0_0_24px_-4px_rgba(255,90,31,0.7)]"
+            className="sp-tag absolute top-0 left-0 rounded-full border border-ink/10 bg-paper/95 px-3.5 py-1.5 font-mono text-[13px] whitespace-nowrap text-ink/80 transition-[color,border-color,box-shadow] duration-300 will-change-transform dark:border-paper/10 dark:bg-ink-2/95 dark:text-paper/80 [&.sp-back]:blur-[1.5px] [&.sp-front]:border-accent/60 [&.sp-front]:text-accent [&.sp-front]:shadow-[0_0_24px_-4px_rgba(var(--accent-rgb),0.7)]"
           >
             {s}
           </span>

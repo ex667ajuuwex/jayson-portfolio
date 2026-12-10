@@ -15,7 +15,7 @@ export function ResumeButton({ size = "lg", className = "" }) {
         href={href}
         onClick={onClick}
         aria-busy={status === "checking"}
-        className={`group relative inline-flex items-center gap-3 overflow-hidden rounded-full bg-accent font-semibold tracking-tight text-ink shadow-[0_12px_40px_-12px_rgba(255,90,31,0.9)] transition-transform duration-300 hover:-translate-y-0.5 ${
+        className={`group relative inline-flex items-center gap-3 overflow-hidden rounded-full bg-accent font-semibold tracking-tight text-on-accent shadow-[0_12px_40px_-12px_rgba(var(--accent-rgb),0.9)] transition-transform duration-300 hover:-translate-y-0.5 ${
           big ? "py-2.5 pr-2.5 pl-7 text-base" : "py-1.5 pr-1.5 pl-5 text-sm"
         }`}
       >
@@ -24,7 +24,7 @@ export function ResumeButton({ size = "lg", className = "" }) {
           {configured ? (status === "checking" ? "Preparing…" : "Download Resume") : "Request my résumé"}
         </span>
         <span
-          className={`relative z-10 flex items-center justify-center rounded-full bg-ink text-accent transition-colors duration-500 group-hover:bg-accent group-hover:text-ink ${
+          className={`relative z-10 flex items-center justify-center rounded-full bg-ink text-accent transition-colors duration-500 group-hover:bg-accent group-hover:text-on-accent ${
             big ? "h-11 w-11" : "h-8 w-8"
           }`}
         >
@@ -69,13 +69,13 @@ export default function Resume() {
 
   return (
     <section id="resume" ref={root} className="relative py-24 sm:py-32">
-      <BigNumber n="08" className="top-0 right-0 sm:right-6" />
+      <BigNumber n="09" className="top-0 right-0 sm:right-6" />
       <div className="relative mx-auto max-w-[1400px] px-5 sm:px-10">
-        <SectionLabel index="08" label="Résumé" />
+        <SectionLabel index="09" label="Résumé" />
 
         <div className="rs-card relative mt-8 overflow-hidden rounded-[2.25rem] border border-ink/10 bg-paper-2/70 dark:border-paper/10 dark:bg-ink-2">
           {/* static glow (no animation = no cost) */}
-          <div className="pointer-events-none absolute -top-1/3 -right-1/4 h-[90%] w-[70%] rounded-full bg-[radial-gradient(circle,rgba(255,90,31,0.22),transparent_65%)]" />
+          <div className="pointer-events-none absolute -top-1/3 -right-1/4 h-[90%] w-[70%] rounded-full bg-[radial-gradient(circle,rgba(var(--accent-rgb),0.22),transparent_65%)]" />
           <div className="bg-grid pointer-events-none absolute inset-0 opacity-60" />
 
           <div className="relative grid items-center gap-12 p-7 sm:p-12 lg:grid-cols-[1.25fr_0.75fr] lg:gap-16 lg:p-16">
@@ -124,7 +124,7 @@ export default function Resume() {
                     <p className="font-display text-xl leading-none font-extrabold tracking-tight">{profile.name}</p>
                     <p className="mt-1 font-mono text-[9px] tracking-widest text-ink/55 uppercase">{profile.role}</p>
                   </div>
-                  <span className="flex h-9 w-9 items-center justify-center rounded-full bg-accent text-[11px] font-extrabold">
+                  <span className="flex h-9 w-9 items-center justify-center rounded-full bg-accent text-[11px] font-extrabold text-on-accent">
                     {profile.initials}
                   </span>
                 </div>

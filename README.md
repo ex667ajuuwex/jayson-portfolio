@@ -16,6 +16,7 @@ Dark mode by default (sun/moon toggle top-right). No photos - the site is all ab
 | **About** | Statement un-blurs word by word as you scroll, a `jayson.config.js` code file types itself out as you scroll, 3D-tilt stat cards with counters |
 | **Skills - sphere** | Interactive 3D sphere of 24 skills - leans toward the mouse, drag to spin with inertia |
 | **Skills - showcase** | Pinned section: each core skill flips in with its logo, description and progress bar (snaps between skills) |
+| **Projects** | 3D curved carousel of 8 live demos (drag, swipe, arrows, keyboard, trackpad). Cards fly in on scroll; the details panel animates on every change |
 | **Expertise** | Cards reveal with a clip-path wipe, 3D tilt + glare, mouse spotlight, rotating border beam, chips pop in |
 | **Services** | Huge rows that scramble on hover + a floating preview card that follows (and tilts with) the cursor |
 | **How I work** | Section grows from a rounded card to full-screen, then scrolls sideways while a path draws through the steps |
@@ -25,6 +26,27 @@ Dark mode by default (sun/moon toggle top-right). No photos - the site is all ab
 | **Everywhere** | Giant outlined section numbers drifting, headings flipping up in 3D, floating “Available for work” + back-to-top with a scroll-progress ring |
 
 Animations switch off automatically for visitors who turn on “reduce motion”.
+
+## Demo projects
+
+Each project is its own small app inside `projects/` and is built together with the portfolio
+(Vite multi-page build, see `vite.config.js`). After deploying, they live at `/projects/<name>/`.
+
+| Folder | Stack | What it is |
+|---|---|---|
+| `projects/admin-dashboard` | React | Sales dashboard with KPIs, revenue chart and a sortable orders table |
+| `projects/gadget-store` | React | Online store with filters, cart drawer, promo codes and checkout |
+| `projects/weather-app` | React + Open-Meteo API | Live weather search with hourly and 7-day forecasts |
+| `projects/budget-tracker` | React | Budget and expense tracker with SVG charts |
+| `projects/barbershop-booking` | React | Appointment booking app for a barbershop |
+| `projects/vue-taskboard` | Vue 3 | Drag-and-drop Kanban board |
+| `projects/driftwood-cafe` | HTML, CSS, JS | Responsive café landing page |
+| `projects/invoice-generator` | Vanilla JS | Invoice maker with live preview and print to PDF |
+
+- Their cards on the portfolio come from `projects` in `src/data/resume.js`.
+- Screenshots are in `public/images/projects/`. Retake one if you change a project's look.
+- Vue was added for the task board, so run `npm install` once after pulling these changes.
+- In dev, open e.g. `http://localhost:5173/projects/vue-taskboard/`.
 
 ## Résumé download
 

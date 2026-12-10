@@ -25,6 +25,123 @@ export const profile = {
   },
 };
 
+// Projects section (3D carousel). Each demo lives in /projects/<slug>/ and deploys with the site.
+// Screenshots live in /public/images/projects/<slug>.jpg
+export const projects = [
+  {
+    slug: "admin-dashboard",
+    title: "Northwind Admin",
+    type: "Dashboard",
+    stack: ["React.js", "useMemo", "SVG charts"],
+    summary:
+      "A sales dashboard for an online store: KPIs with trends, an interactive revenue chart and an orders table you can search, sort, filter, page through and export.",
+    highlights: [
+      "Sortable, paginated table with bulk actions and CSV export",
+      "Revenue chart with hover tooltip, 7 / 30 / 90 day ranges",
+      "Order details drawer and a sidebar that slides in on mobile",
+    ],
+    accent: "#4338ca",
+  },
+  {
+    slug: "gadget-store",
+    title: "Volt Store",
+    type: "E-commerce",
+    stack: ["React.js", "Context", "useReducer"],
+    summary:
+      "An online gadget shop with filters, a slide-out cart, promo codes, free-shipping meter and a validated checkout. The cart is saved between visits.",
+    highlights: [
+      "Global cart state with Context and a reducer",
+      "Category, price, wishlist and sort filters that combine",
+      "Quick-view modal, toasts and a full checkout flow",
+    ],
+    accent: "#ea580c",
+  },
+  {
+    slug: "weather-app",
+    title: "Skycast",
+    type: "Weather app",
+    stack: ["React.js", "REST API", "Async state"],
+    summary:
+      "Live weather for any city using the Open-Meteo API, with search suggestions, current conditions, a 24-hour forecast and a 7-day outlook.",
+    highlights: [
+      "Debounced city search with keyboard navigation",
+      "Loading skeletons, error states and request cancelling",
+      "°C / °F toggle, my-location button and recent searches",
+    ],
+    accent: "#0369a1",
+  },
+  {
+    slug: "budget-tracker",
+    title: "Pocket Budget",
+    type: "Finance app",
+    stack: ["React.js", "useReducer", "SVG charts"],
+    summary:
+      "A personal budget tracker. Add income and expenses, see where the money goes with charts and keep each category inside its monthly budget.",
+    highlights: [
+      "Donut and bar charts drawn from scratch in SVG",
+      "Monthly budgets with over-budget warnings",
+      "Search, filters, undo delete and data saved on the device",
+    ],
+    accent: "#6d28d9",
+  },
+  {
+    slug: "barbershop-booking",
+    title: "Barbershop Booking",
+    type: "Booking app",
+    stack: ["React.js", "Hooks", "Forms"],
+    summary:
+      "An appointment booking app for a barbershop. Customers pick a service and a free time slot, fill in their details and get a booking reference.",
+    highlights: [
+      "Custom calendar and time slots that respect opening hours",
+      "Form validation, confirmation screen and My bookings page",
+      "One data file to reuse it for any salon, clinic or studio",
+    ],
+    accent: "#0f766e",
+  },
+  {
+    slug: "vue-taskboard",
+    title: "Taskboard",
+    type: "Productivity app",
+    stack: ["Vue.js 3", "Composition API", "Drag and drop"],
+    summary:
+      "A Kanban board for website tasks. Drag cards between columns, filter by priority, search and pick up where you left off.",
+    highlights: [
+      "Native drag and drop with a drop indicator between cards",
+      "Shared state in a composable, saved automatically",
+      "Overdue dates, progress bar and an N shortcut for new tasks",
+    ],
+    accent: "#15803d",
+  },
+  {
+    slug: "driftwood-cafe",
+    title: "Driftwood Coffee",
+    type: "Landing page",
+    stack: ["HTML5", "CSS3", "JavaScript"],
+    summary:
+      "A responsive website for a seaside café, built with plain HTML, CSS and JavaScript. No frameworks, no libraries.",
+    highlights: [
+      "Menu filtered by category and an Open now badge",
+      "Reservation form with validation and a mobile menu",
+      "Custom SVG illustration and scroll animations",
+    ],
+    accent: "#c8602d",
+  },
+  {
+    slug: "invoice-generator",
+    title: "Invoice Generator",
+    type: "Tool",
+    stack: ["JavaScript", "Intl API", "Print CSS"],
+    summary:
+      "A free invoice maker for freelancers. Fill in the form, watch the invoice update live and save it as a clean PDF.",
+    highlights: [
+      "Live totals with tax and discount in 4 currencies",
+      "Auto-saved drafts and automatic invoice numbers",
+      "Print stylesheet that outputs a clean A4 page",
+    ],
+    accent: "#0e7490",
+  },
+].map((p) => ({ ...p, demo: `/projects/${p.slug}/`, image: `/images/projects/${p.slug}.jpg` }));
+
 // The hero line cycles (with a scramble effect) through these
 export const heroRoles = [
   "Software Engineer",
@@ -44,6 +161,7 @@ export const heroChips = [
   "WordPress",
   "Webflow",
   "Figma",
+  "Canva",
 ];
 
 // Big scroll-reveal statement in the About section
@@ -52,7 +170,7 @@ export const aboutStatement =
 
 export const aboutDetails = [
   "I work across the full web stack: HTML, CSS, JavaScript and PHP, modern frameworks like React.js and Vue.js, and platforms like WordPress and Webflow.",
-  "Years of customer-facing work before tech taught me to listen, communicate clearly and show up every day. I learn fast and I'm comfortable with AI-assisted development.",
+  "Years of customer-facing work before tech taught me to listen, communicate clearly and show up every day. I learn fast and pick up new tools quickly.",
 ];
 
 // The animated "code file" in the About section
@@ -65,7 +183,7 @@ export const codeCard = {
   core: ["HTML5", "CSS3", "JavaScript", "PHP"],
   frameworks: ["React.js", "Vue.js"],
   platforms: ["WordPress", "Webflow"],
-  design: "Figma → pixel-perfect code",
+  design: ["Figma", "Canva"],
   speaks: ["English", "Filipino"],
   openTo: ["on-site", "hybrid", "remote"],
 };
@@ -75,7 +193,7 @@ export default jayson;`,
 
 export const stats = [
   { value: 2, suffix: "+", label: "Years of professional experience" },
-  { value: 9, suffix: "", label: "Core technologies" },
+  { value: 10, suffix: "", label: "Core technologies" },
   { value: 2023, suffix: "", label: "BSIT graduate" },
   { value: 2, suffix: "", label: "Languages spoken" },
 ];
@@ -91,9 +209,8 @@ export const techStrip = [
   { name: "WordPress", icon: "wordpress" },
   { name: "Webflow", icon: "webflow" },
   { name: "Figma", icon: "figma" },
-  { name: "Hestia CP", icon: "server" },
+  { name: "Canva", icon: "canva" },
   { name: "Responsive", icon: "responsive" },
-  { name: "AI-assisted dev", icon: "ai" },
 ];
 
 // Words that orbit in the 3D skill sphere
@@ -105,16 +222,14 @@ export const sphereSkills = [
   "Vue.js",
   "PHP",
   "WordPress",
-  "Avada",
   "Webflow",
   "Figma",
+  "Canva",
   "Responsive",
-  "Hestia CP",
   "Deployment",
   "Debugging",
   "UI Build",
   "Figma → Code",
-  "AI-assisted",
   "Teamwork",
   "Communication",
   "Fast learner",
@@ -129,56 +244,62 @@ export const showcase = [
   {
     name: "HTML5",
     icon: "html",
-    color: "#ff7a3d",
+    color: "#4c6ef5",
     text: "Semantic, accessible markup, the clean foundation every page is built on.",
   },
   {
     name: "CSS3",
     icon: "css",
-    color: "#ffa94d",
-    text: "Responsive layouts, animation and pixel-accurate styling on every screen size.",
+    color: "#748ffc",
+    text: "Responsive layouts, animation and clean styling on every screen size.",
   },
   {
     name: "JavaScript",
     icon: "js",
-    color: "#ffd166",
+    color: "#a5b6fc",
     text: "Interactivity, logic and dynamic behaviour that makes a site feel alive.",
   },
   {
     name: "React.js",
     icon: "react",
-    color: "#ff7a3d",
+    color: "#4c6ef5",
     text: "Component-based interfaces and web apps that stay fast as they grow.",
   },
   {
     name: "Vue.js",
     icon: "vue",
-    color: "#ffa94d",
+    color: "#748ffc",
     text: "Reactive, approachable frontends built with clean, readable components.",
   },
   {
     name: "PHP",
     icon: "php",
-    color: "#ffd166",
+    color: "#a5b6fc",
     text: "Server-side logic and the engine behind WordPress themes and features.",
   },
   {
     name: "WordPress",
     icon: "wordpress",
-    color: "#ff7a3d",
-    text: "Custom builds and theme customization (including Avada) that clients can update.",
+    color: "#4c6ef5",
+    text: "Custom builds and theme customization that clients can update.",
   },
   {
     name: "Webflow",
     icon: "webflow",
-    color: "#ffa94d",
+    color: "#748ffc",
     text: "Visually polished, CMS-driven sites marketing teams can edit themselves.",
   },
   {
     name: "Figma",
     icon: "figma",
-    color: "#ffd166",
+    color: "#a5b6fc",
     text: "Reading designs precisely and turning every frame into working code.",
+  },
+  {
+    name: "Canva",
+    icon: "canva",
+    color: "#748ffc",
+    text: "Quick, on-brand graphics, social posts and visuals to go with the sites I build.",
   },
 ];
 
@@ -204,18 +325,17 @@ export const expertise = [
     chips: [
       { name: "PHP", icon: "php" },
       { name: "WordPress", icon: "wordpress" },
-      { name: "Avada theme", icon: "layers" },
       { name: "Webflow", icon: "webflow" },
     ],
   },
   {
     title: "Design to Code",
     icon: "pen",
-    text: "Turning Figma designs into pixel-accurate, responsive pages that match the design.",
+    text: "Turning Figma designs into responsive pages that match the design, plus graphics in Canva.",
     chips: [
       { name: "Figma", icon: "figma" },
       { name: "Figma-to-code", icon: "pen" },
-      { name: "Pixel-accurate UI", icon: "grid" },
+      { name: "Canva", icon: "canva" },
     ],
   },
   {
@@ -223,7 +343,6 @@ export const expertise = [
     icon: "server",
     text: "Getting sites live and keeping them healthy with deployment, server panels and debugging.",
     chips: [
-      { name: "Hestia CP", icon: "server" },
       { name: "Deployment", icon: "rocket" },
       { name: "Troubleshooting", icon: "wrench" },
     ],
@@ -233,7 +352,6 @@ export const expertise = [
     icon: "workflow",
     text: "Modern, accountable workflows that keep teams and clients in the loop.",
     chips: [
-      { name: "AI-assisted development", icon: "ai" },
       { name: "Daily progress reporting", icon: "report" },
       { name: "Client coordination", icon: "users" },
     ],
@@ -257,13 +375,13 @@ export const expertise = [
 export const services = [
   {
     title: "Figma to Code",
-    text: "Pixel-accurate, responsive pages built straight from your designs.",
+    text: "Responsive pages built straight from your designs.",
     tags: ["Figma", "HTML/CSS", "JavaScript"],
   },
   {
     title: "WordPress Sites",
     text: "Custom builds and theme customization your team can update.",
-    tags: ["WordPress", "Avada", "PHP"],
+    tags: ["WordPress", "PHP"],
   },
   {
     title: "React & Vue Apps",
@@ -278,7 +396,7 @@ export const services = [
   {
     title: "Launch & Support",
     text: "Deployment, hosting setup and fast troubleshooting.",
-    tags: ["Hestia CP", "Deployment", "Debugging"],
+    tags: ["Deployment", "Hosting", "Debugging"],
   },
 ];
 
@@ -291,7 +409,7 @@ export const process = [
   {
     step: "02",
     title: "Design to code",
-    text: "Figma frames become clean, responsive pages, matched pixel for pixel.",
+    text: "Figma frames become clean, responsive pages that match the design.",
   },
   {
     step: "03",
@@ -325,7 +443,7 @@ export const whyMe = [
   },
   {
     title: "Fast learner",
-    text: "New stack? I pick it up quickly, AI tools included.",
+    text: "New stack or tool? I pick it up quickly.",
   },
 ];
 
@@ -337,11 +455,11 @@ export const faq = [
   },
   {
     q: "What technologies do you work with?",
-    a: "HTML, CSS, JavaScript, PHP, React.js, Vue.js, WordPress (including the Avada theme), Webflow and Figma, plus hosting and deployment on Hestia Control Panel.",
+    a: "HTML, CSS, JavaScript, PHP, React.js, Vue.js, WordPress, Webflow, Figma and Canva, plus hosting and deployment.",
   },
   {
     q: "Can you build from my Figma designs?",
-    a: "Yes. Turning Figma designs into responsive, pixel-accurate pages is one of my core strengths.",
+    a: "Yes. Turning Figma designs into responsive pages that match the design is one of my core strengths.",
   },
   {
     q: "Can you work on an existing website?",
